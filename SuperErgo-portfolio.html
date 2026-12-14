@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amandeep Kaur - Portfolio</title>
+<meta name="description" content="Amandeep Kaur - Creative strategy & campaign portfolio.">
+<meta name="theme-color" content="#233f93">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* variables */
+  :root{
+    --blue:#233f93;
+    --blue-deep:#0f1f5c;
+    --red:#b50907;
+    --red-hover:#d4120f;
+    --tan:#e8b87a;
+    --black:#0a0a10;
+    --white:#ffffff;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  [hidden]{ display:none !important; }
+  html, body{
+    height:100%;
+    overflow:hidden;
+    overscroll-behavior:none;
+    background:var(--blue);
+  }
+  body{
+    display:flex;
+    flex-direction:column;
+    height:100vh;
+    height:100svh;
+    font-family:'Inter', Arial, sans-serif;
+    color:var(--white);
+    background:var(--blue);
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* header */
+  header{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px 24px;
+    padding:18px 48px;
+    background:var(--blue);
+    z-index:100;
+    flex:none;
+  }
+  .home{
+    color:inherit;
+    text-decoration:none;
+    display:inline-block;
+  }
+  .logo{
+    position:relative;
+    display:inline-block;
+    font-family:'Mrs Saint Delafield', cursive;
+    font-size:2.4rem;
+    line-height:1;
+    letter-spacing:0.5px;
+    white-space:nowrap;
+  }
+  .logo .sizer{ visibility:hidden; }
+  .logo .typed{
+    position:absolute;
+    left:0;
+    top:0;
+    white-space:nowrap;
+  }
+  .logo .cursor{
+    display:inline-block;
+    margin-left:2px;
+    animation:blink 1s step-start infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+  .header-right{
+    display:flex;
+    align-items:center;
+    gap:32px;
+  }
+  .menu{
+    display:flex;
+    gap:24px;
+  }
+  .menu a,
+  .contact{
+    font-size:0.95rem;
+    font-weight:500;
+    letter-spacing:0.3px;
+    color:var(--white);
+    text-decoration:none;
+    transition:color .2s ease;
+  }
+  .menu a:hover,
+  .contact:hover{ color:var(--tan); }
+  .menu a:focus-visible,
+  .contact:focus-visible,
+  .home:focus-visible{ outline:2px solid var(--white); outline-offset:3px; }
+  .menu a[aria-current="page"]{
+    text-decoration:underline;
+    text-decoration-color:var(--red);
+    text-decoration-thickness:2px;
+    text-underline-offset:6px;
+  }
+
+  /* work page */
+  main{
+    position:relative;
+    flex:1;
+    min-height:0;
+    overflow:hidden;
+  }
+  main.native{
+    overflow-y:auto;
+    overflow-x:hidden;
+    scroll-snap-type:y mandatory;
+    overscroll-behavior-y:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  main.native .track{
+    position:relative;
+    transform:none !important;
+    transition:none;
+  }
+  .track{
+    position:absolute;
+    z-index:1;
+    top:0;
+    left:0;
+    width:100%;
+    transition:transform .55s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change:transform;
+  }
+  .slide{
+    scroll-snap-align:start;
+    scroll-snap-stop:always;
+    position:relative;
+    width:100%;
+  }
+  .cluster{ position:absolute; }
+  .member{ position:absolute; }
+  .member .scaler{
+    position:absolute;
+    left:0;
+    top:0;
+    transform-origin:0 0;
+  }
+  .member iframe,
+  .member .frame-fill{
+    display:block;
+    width:100%;
+    height:100%;
+    border:0;
+    border-radius:2px;
+    background:var(--white);
+  }
+  .member .frame-fill{ background:rgba(255,255,255,0.12); }
+  .member .shield{
+    position:absolute;
+    inset:0;
+    z-index:2;
+  }
+  .member.awake .shield{ display:none; }
+  .note{
+    width:300px;
+    padding:20px;
+    font-size:0.85rem;
+    line-height:1.5;
+    color:#333;
+    background:var(--white);
+    border-radius:2px;
+  }
+  .note a{ color:var(--blue); text-underline-offset:3px; }
+  .member .note{
+    width:100%;
+    height:100%;
+  }
+  .info{
+    position:absolute;
+    overflow-y:auto;
+    text-align:left;
+  }
+  .body{
+    font-size:0.95rem;
+    line-height:1.55;
+    color:var(--white);
+    white-space:pre-line;
+    overflow-wrap:anywhere;
+  }
+  .body img{
+    display:block;
+    width:120px;
+    height:auto;
+    max-width:100%;
+    margin:12px 0;
+    border-radius:2px;
+  }
+  .body:empty{ display:none; }
+  .body a{
+    color:var(--white);
+    text-decoration-color:var(--tan);
+    text-underline-offset:3px;
+  }
+
+  /* work page arrows */
+  .nav{
+    position:absolute;
+    right:48px;
+    top:50%;
+    transform:translateY(-50%);
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    z-index:20;
+  }
+  .nav button{
+    width:54px;
+    height:54px;
+    border:0;
+    border-radius:50%;
+    background:var(--red);
+    color:var(--white);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:background .2s ease, opacity .2s ease;
+  }
+  .nav button:hover:not(:disabled){ background:var(--red-hover); }
+  .nav button:focus-visible{ outline:2px solid var(--white); outline-offset:3px; }
+  .nav button:disabled{ opacity:.35; cursor:default; }
+  .nav svg{
+    width:26px;
+    height:26px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:2;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+  .empty{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--white);
+    font-size:0.95rem;
+  }
+
+  /* play page */
+  #play{
+    overflow-y:auto;
+    overflow-x:hidden;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(255,255,255,0.5) transparent;
+  }
+  .play-grid{
+    position:relative;
+    margin:8px var(--pad, 24px) 0;
+  }
+  .cell{
+    position:absolute;
+    overflow:hidden;
+  }
+  .cell .scaler{
+    position:absolute;
+    left:0;
+    top:0;
+    transform-origin:0 0;
+  }
+  .cell iframe,
+  .cell .frame-fill{
+    display:block;
+    width:100%;
+    height:100%;
+    border:0;
+    border-radius:2px;
+  }
+  .cell iframe{ background:var(--white); }
+  .cell .frame-fill{ background:rgba(255,255,255,0.12); }
+  .cell .shield{
+    position:absolute;
+    inset:0;
+    z-index:2;
+  }
+  .cell.awake .shield{ display:none; }
+  .cell .note{
+    width:100%;
+    height:100%;
+  }
+
+  /* narrow screens */
+  @media (max-width:900px){
+    header{
+      flex-direction:column;
+      flex-wrap:nowrap;
+      justify-content:center;
+      align-items:center;
+      gap:6px;
+      padding:14px 20px;
+      text-align:center;
+    }
+    .logo{ font-size:2rem; }
+    .header-right{
+      flex-direction:column-reverse;
+      gap:6px;
+    }
+    .nav{ display:none; }
+    .info{ display:none; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .logo .cursor{ animation:none; }
+    .track{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- header -->
+<header>
+  <a class="home" href="#work" aria-label="Home">
+    <div class="logo"><span class="sizer" aria-hidden="true">Amandeep Kaur|</span><span class="typed"><span id="logoText">Amandeep Kaur</span><span class="cursor">|</span></span></div>
+  </a>
+  <div class="header-right">
+    <nav class="menu" aria-label="Pages">
+      <a href="#work" id="linkWork">work</a>
+      <a href="#play" id="linkPlay">play</a>
+    </nav>
+    <a class="contact" href="mailto:adkaur1605@gmail.com">adkaur1605@gmail.com</a>
+  </div>
+</header>
+
+<!-- work page -->
+<main id="stage">
+  <div class="track" id="track"></div>
+  <div class="nav" id="nav">
+    <button type="button" id="prevBtn" aria-label="Previous">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"></path></svg>
+    </button>
+    <button type="button" id="nextBtn" aria-label="Next">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg>
+    </button>
+  </div>
+</main>
+
+<!-- play page -->
+<main id="play" hidden>
+  <div class="play-grid" id="playGrid"></div>
+</main>
+
+<script>
+  // embeds: one entry per creator, with all of that creator's embeds and one description text
+  const EMBED_LINKS = [
+    // Creator: Shreyas koli (@shreyk31 and YouTube Short)
+    { urls: ["https://www.instagram.com/reel/DfJaOxOMTaU/", "https://www.youtube.com/shorts/Tqm8g6-0jH0"], text: "I came across Shreyas' page first through a 3D printing reel of creating the insane quantity of 150 fidget clickers.\n\nAsked him if he'd be interested in working with SuperErgo, and led the brief with these cute Smiski characters at work -<img src='SuperErgo portfolio media/Shreyas/img1.jpeg' alt='Smiski characters at work'>Shreyas worked on sketching a new character, and we moved on to deciding what kind of gestures/activity it should be doing.\n\nNear the end of the concept phase, Shreyas shared and I mixed and matched some of our ideas. The characters became his employees and he filmed some awesome BTS and pictures of the characters sitting on The Novice chair." },
+    // Creator: Saurika (@filmwithsau)
+    { urls: ["https://www.instagram.com/p/DfG_yjECEY8/"], text: "Saurika's IG is full of beautiful aesthetic minimalism, and we worked together towards capturing the same for The Novice chair.\n\nShe took charge to shoot stories and pictures based on our discussion, in different angles and setups." },
+    // Creator: Nami (@nami.archive_, two posts)
+    { urls: ["https://www.instagram.com/reel/DfFIWl2TGxG/", "https://www.instagram.com/reel/De1xxg1Ti4G/"], text: "Nami does some awesome creative work, and I took a reference from her own page of a projection mapping reel she had previously done, curious if something like that can be explored on The Novice chair.\n\nShe agreed and tested some designs, and we went back and forth to exchange images during the WIP phase.\n\nThe concept worked in a futuristic kind of way - booting up the chair." },
+    // Creator: Kajal Agrawal (@kajal.bindiya_ and YouTube Short)
+    { urls: ["https://www.instagram.com/reel/DfAD6MLtwOg/", "https://www.youtube.com/shorts/b6OMxFERb14"], text: "Kajal has an incredible art style and I asked if she'd be interested in creating an illustration on top of an IRL image of The Novice chair.\n\nWe pivoted to using some 3D renders to make sure high-quality angles are available.\n\nThe copy that went along was in Hindi and English, our tag \"Work Better.\" Kajal created both static and animated versions, and we made it live as a collab." },
+    // Creator: Aiswarya (@huesofdays)
+    { urls: ["https://www.instagram.com/reel/De9SXa1Aci2/"], text: "Aiswarya's page had very homey content, and with the same vibe in mind, I approached her for creating a reel and carousel on her IG and YT.\n\nShe featured The Novice chair in her work setup in the same relaxed and homey style we discussed.\n\nLink to YT - <a href='https://youtube.com/shorts/ApvtH7vcUTU?si=6Ruoiysv8Oz8tqm3' target='_blank' rel='noopener'>https://youtube.com/shorts/ApvtH7vcUTU?si=6Ruoiysv8Oz8tqm3</a>" },
+    // Creator: Yuki (@05s.yuki)
+    { urls: ["https://www.instagram.com/reel/De9U9t4JEbt/"], text: "Yuki's page makes a strong first impression, as it dawned on me her username literally calls for giving her 5 secs to keep the audience going. And that it did.\n\nWe paired her study setup with a color that matched her aesthetic - The Pink Novice.\n\nThe deliverables we discussed were focused on creating the way she already does." },
+    // Creator: Suhita Sultana (@suhita.studio and YouTube Short)
+    { urls: ["https://www.instagram.com/reel/De9IOI6zSMM/", "https://www.youtube.com/shorts/ZtrqII5B5yQ"], text: "Suhita has wonderful painting skills and a wonderful studio.\n\nWe discussed featuring both on a collab reel.\n\nThe Grey Novice suited her overall aesthetic super well, and the final result turned out like this." },
+    // Creator: Roshan (@roshan_0019)
+    { urls: ["https://www.instagram.com/p/De59iEOjcSf/"], text: "Working with Roshan was a big experience for me.\n\nIt was the first time I looked at art not just as a personal hobby, but something that showcased both the artist and the brand in a manner desired by both.\n\nWith guidance from Shankuk (Brand Head) and open discussion with Roshan, we reached that balance." },
+    // Creator: Ayushi (@ayushisariadraws)
+    { urls: ["https://www.instagram.com/reel/De9OzWtO8_I/"], text: "If your IG is full of art reels, there's a big chance you came across Ayushi's work. One that many recognise her by is art grids.\n\nI shared references with her and we locked in the sketch quickly.\n\nIt was awesome working with her and surreal to see the final art grid." },
+    // Creator: Adhiraj (YouTube)
+    { urls: ["https://www.youtube.com/embed/trutaD-B6Vo?start=269"], text: "Adhiraj's YT is a mix of creative work, student life, aesthetic vlogs and also unfiltered vlogs.\n\nWe set out to work on an integrated video, and he captured a truly unfiltered, somewhat chaotic and super fun process of unboxing and assembling The Novice chair." },
+    // Creator: Arundhati (@arundhati._.i)
+    { urls: ["https://www.instagram.com/p/DfKEm3MFI9v/"], text: "Arundhati's page and her portfolio have a wide range of work. As I usually prefer, I led the conversation with one of her own works as inspiration.\n\nWe pivoted that idea, switched to exploring more and Arundhati took charge. She shared 2 concept sketches. One very GenZ and the other is the one you see.\n\nThe color profile was changed based on the aspirational and inspiring vibes at the ending of Kpop Demon Hunters. Something that struck me as an apt comparison after I saw her out-of-the-world concept of the chair as a stage.\n\nHere's that specific moment from KPDH -<img src='SuperErgo portfolio media/Arundhati/kpdh.jpg' alt='Moment from KPDH'>" },
+    // Creator: Nobo (two LinkedIn posts)
+    { urls: ["https://www.linkedin.com/embed/feed/update/urn:li:share:7523029178741383168?collapsed=1", "https://www.linkedin.com/embed/feed/update/urn:li:share:7523391837512818688?collapsed=1"], text: "Working with Nobo ft. 🚗 Kaddu and Imli was super fun.\n\nA device failed at an inconvenient moment, and Nobo kept the work moving.\n\nWe had started the discussion with an illustration, but we were quick to turn this into a concept that has to include her cats.<img src='SuperErgo portfolio media/Nobo/kaddu and imli.jpg' alt='Kaddu and Imli'>There are two backgrounds explored, one based on an elegant vibe, while the other is more digital." },
+    // Creator: Vedansh (@vdnxh_ and YouTube)
+    { urls: ["https://www.instagram.com/reel/DfPT6SqRdfW/", "https://www.youtube.com/embed/0bTU00ntyi0"], text: "Working with Vedansh brought me the opportunity to broaden my own experience. He had presented a concept based on the reel I referenced when I did outreach.\n\nIt was built up smoothly from there to the last step of adding text according to brand guidelines.\n\nVedansh and I did some back-and-forth on the background's color and some effects, which was a cool experience.\n\nVedansh put a great deal of effort into this edit. Here's a glimpse of that BTS: <a href='https://www.instagram.com/p/DfP4JJnT-Af/' target='_blank' rel='noopener'>https://www.instagram.com/p/DfP4JJnT-Af/</a>" },
+    // Creator: Avni (@all.thingsav)
+    { urls: ["https://www.instagram.com/reel/DfZZrWMg2Ze/"], text: "Avni has such a beautiful aesthetic and one such post is how I first came across her page.\n\nAnd above all, she understands the perspective of a brand. Working with her was an awesome experience.\n\nWe went through a revision on the sequence of clips in the reel before locking in this final result." },
+    // Creator: Dona (YouTube)
+    { urls: ["https://www.youtube.com/embed/r7ajnVH8vZU?start=320"], text: "Dona makes faceless vlogs with no voiceover, and they have a very calming quality to them.\n\nWe planned to integrate the unboxing, assembly, and usage of the chair in the vlog.\n\nThe process was smooth, and this is the result." },
+    // Creator: Aadesh Ramraje (@curlydrawsss)
+    { urls: ["https://www.instagram.com/p/DgCudiEFJWU/"], text: "My favorite part of this opportunity has been the chance to work with people in the artistic field who I had admired but get to talk to and see their process behind the scenes and brainstorm with them.\n\nThe collab with Aadesh was approached with the thought that SE's chair should be a part of it and the \"ergonomics\" category should be communicated visually through the characters' poses.\n\nThis collab was paced slowly and over the course of a month, Aadesh showed two concepts, we took half of each forward, changed the background, paid attention to the chair's anatomy, and this is the result.<img src='SuperErgo portfolio media/Aadesh/poses.jpg' alt='Poses'>" },
+    // Creator: Siddhi and Akash (@phaserbeats_)
+    { urls: ["https://www.instagram.com/reel/DgFTMj7spoM/"], text: "I came across Siddhi's work through a liquid metal 3D reel. My initial inspiration was to try something similar with SE's logo.\n\nSiddhi and Akash were confident in creating good realistic backgrounds, so for the 3D we pivoted from the logo to a realistic background.\n\nFor the 3D animation of the same, we then pivoted from an elevator transition to a speed ramp style.\n\nAfter exchanging ideas on Pinterest and talking it through, we settled on syncing the reel to a selected song." },
+    // Creator: Om (@om_karandikar and YouTube Short)
+    { urls: ["https://www.instagram.com/reel/DgFcDvqRU7x/", "https://www.youtube.com/shorts/vbzqu9idHvk"], text: "Om is a multidisciplinary designer, and evidently his portfolio has a range of work.\n\nInteractive coding sat in front of my mind as I did the outreach, which turned into a collab to showcase SE's chair's 3D model in a burst animation while incorporating all available colors of The Novice." },
+    // Creator: Bhumika (@mountain.kiddd, two posts)
+    { urls: ["https://www.instagram.com/reel/DgH4LW7TrzZ/", "https://www.instagram.com/p/DghupsQCCc8/"], text: "I found Bhumika's IG near Diwali when she was doing a house cleaning reel.\n\nThe natural lighting around her space is unreal, and we aimed to capture our reel and carousel in the same warm setup.\n\nOver the course of a month, with delivery of the chair, shooting the video, music selection, and pictures, this beautiful lifestyle moment was captured." },
+    // Creator: Lavanesh Sankaran (@lavanesh07 and LinkedIn)
+    { urls: ["https://www.instagram.com/reel/DgIULyNzA6v/", "https://www.linkedin.com/embed/feed/update/urn:li:share:7530624233169821698?collapsed=1"], text: "Lavanesh had an exciting \"shape challenge\" series where he would turn objects and logos into something else, and comics were a common feature of this transformation.\n\nSo for the upcoming Tuesday, we planned to use The Novice chair as the shape. Lavanesh turned it into the Batmobile.\n\nWe discussed both our opinions on the concept, connected over DC, and soon the post was live." },
+    // Creator: Vallabh Salgaonkar (@thelilsalgaonkar)
+    { urls: ["https://www.instagram.com/reel/DgNK0IhiC5v/"], text: "Vallabh has a distinct content style, with an editing, font, and script style he has maintained uniformly on his page.\n\nWe worked on ensuring that it stays the same, and spent most of our time working on the script and a hook.\n\nThe filming and editing were completed in the following week, and Vallabh created two versions, one that used his font and another that used SuperErgo's." },
+    // Creator: Aditi (@additti__)
+    { urls: ["https://www.instagram.com/p/DgRarOyCOjj/"], text: "Aditi has multiple art styles on her page, and upon outreach our first step was to decide on an illustration moodboard, sketch, and its art style.\n\nWe picked a crayon-like brush and a nostalgic inner-child theme for it." },
+    // Creator: Ar. Ritika Rathore (@studio_articulation)
+    { urls: ["https://www.instagram.com/reel/DgSSX4Lts1-/"], text: "Ritika shares architect insights on her Instagram, and it is very obviously a profession that demands long sitting hours, not just from its practitioners but also the students.\n\nWe planned her reels around her new studio and matched our Parisian Pink chair to her interior." },
+    // Creator: Ruchit (@ideories, two posts)
+    { urls: ["https://www.instagram.com/reel/DgSaci_Kic9/", "https://www.instagram.com/p/Dgh3oOroyxV/"], text: "Ruchit is a 3D artist, and I reached out thinking of a specific style of 3D I saw on his page.\n\nI had the coolest time directing the scenes of our reel and carousel, making the two posts a continuous story from day to night.\n\nIt was awesome working with him, and getting to see what goes on in Blender as he rigged the character, created assets for the scenes, and rendered these beautiful visuals." },
+    // Creator: Rajyasree Sarkar (@rajyasree.cugo)
+    { urls: ["https://www.instagram.com/p/DgnJN9yjbJ9/"], text: "Rajyasree has a theme of adding greenery and animals to her illustrations, which was one of the things I noted on her page.\n\nTo naturally integrate that with an illustration that has to feature a chair, she proposed a fantasy theme.\n\nI took it forward to the dimensions of the illustrations and to communicating the overall vibe we wish to capture.\n\nRajyasree created a long horizontal layout and recorded her process, which we posted as a carousel." },
+    // Creator: Atul Khola (X, LinkedIn and Instagram)
+    { urls: ["https://x.com/pixelandpump/status/2130518912806846575", { url: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7536288105667051520?collapsed=1", h: 539 }, "https://www.instagram.com/reel/DgtvoM1Bx5W/"], text: "Atul is a designer I've admired for long. I came across his work when I started following his former role at Zero.\n\nIt was a moment of excitement to find a brand fit across his socials and reach out with the prospect of cross-posting his review on The Director chair on LI, IG, and X.\n\nWe kept the format of his review open, and seeing this adorable video was such a pleasant surprise!" },
+    // Creator: Shreya (YouTube, Slow Sanctuary)
+    { urls: ["https://www.youtube.com/embed/qRGpc3gGVdE"], text: "Shreya runs Solitude and her YT channel, Slow Sanctuary, and her vlogs have a very calming, slow-living, patient feel to them.\n\nShe had been planning to upgrade her space to accommodate her stationery shop, Solitude. We collaborated on that integrated video, featuring The Director chair in the color she preferred.\n\nAfter writing a script and adding some annotations and notes, Shreya filmed and edited the vlog within a week, and we made it live that weekend.\n\nThe second part of our collab was a reel. We took a short break and set out to make the reel live within the next two weeks, this time aiming for a no-voiceover format with stitched B-rolls." },
+  ];
+
+  // page elements
+  const stage = document.getElementById('stage');
+  const track = document.getElementById('track');
+  const nav = document.getElementById('nav');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const playStage = document.getElementById('play');
+  const playGrid = document.getElementById('playGrid');
+  const linkWork = document.getElementById('linkWork');
+  const linkPlay = document.getElementById('linkPlay');
+
+  // reading embed links
+  function pullUrl(text){
+    const permalink = text.match(/data-instgrm-permalink="([^"]+)"/);
+    if (permalink) return permalink[1];
+    const src = text.match(/src="([^"]+)"/);
+    if (src) return src[1];
+    const any = text.match(/https?:\/\/[^\s"'<>]+/);
+    return any ? any[0] : null;
+  }
+
+  function toEmbed(rawUrl){
+    let u;
+    try { u = new URL(rawUrl); } catch { return null; }
+    const host = u.hostname.replace(/^www\./, '');
+
+    if (host === 'instagram.com') {
+      if (u.pathname.startsWith('/stories/')) return { kind:'note', url:rawUrl, text:"Instagram Stories can't be embedded. " };
+      if (u.pathname.includes('/embed')) return { kind:'embed', src:u.origin + u.pathname };
+      const m = u.pathname.match(/^\/(?:[^/]+\/)?(p|reel|reels|tv)\/([^/?#]+)/);
+      if (m) {
+        const type = m[1] === 'reels' ? 'reel' : m[1];
+        return { kind:'embed', src:`https://www.instagram.com/${type}/${m[2]}/embed` };
+      }
+      return { kind:'note', url:rawUrl, text:"This Instagram link can't be embedded. " };
+    }
+    const rawStart = u.searchParams.get('start') || u.searchParams.get('t') || '';
+    const startMatch = rawStart.match(/^(\d+)s?$/);
+    const startQuery = startMatch ? `?start=${startMatch[1]}` : '';
+    if (host === 'youtube.com' || host === 'm.youtube.com') {
+      const id = u.searchParams.get('v') || (u.pathname.match(/^\/(?:shorts|embed)\/([^/?#]+)/) || [])[1];
+      if (id && u.pathname.startsWith('/shorts/')) {
+        return { kind:'embed', src:`https://www.youtube.com/embed/${id}${startQuery}`, fixed:{ w:360, h:640, span:1 } };
+      }
+      if (id) return { kind:'embed', landscape:true, src:`https://www.youtube.com/embed/${id}${startQuery}` };
+    }
+    if (host === 'youtu.be') {
+      const id = u.pathname.slice(1);
+      if (id) return { kind:'embed', landscape:true, src:`https://www.youtube.com/embed/${id}${startQuery}` };
+    }
+    if (host === 'vimeo.com') {
+      const id = (u.pathname.match(/^\/(\d+)/) || [])[1];
+      if (id) return { kind:'embed', landscape:true, src:`https://player.vimeo.com/video/${id}` };
+    }
+    if (host === 'x.com' || host === 'twitter.com') {
+      const t = u.pathname.match(/\/status\/(\d+)/);
+      if (t) {
+        return { kind:'embed', transparent:true, src:`https://platform.twitter.com/embed/Tweet.html?dnt=true&theme=light&id=${t[1]}`, fixed:{ w:550, h:420 } };
+      }
+    }
+    if (host === 'linkedin.com' && u.pathname.startsWith('/embed/')) {
+      return { kind:'embed', src:rawUrl, plain:true, fixed:{ w:504, h:669 } };
+    }
+    return { kind:'embed', src:rawUrl };
+  }
+
+  // building and shuffling the list
+  const groups = [];
+  EMBED_LINKS.forEach(entry => {
+    const list = Array.isArray(entry.urls) ? entry.urls : [entry.url];
+    const embeds = [];
+    list.forEach(ref => {
+      const spec = typeof ref === 'string' ? { url: ref } : (ref || {});
+      const rawUrl = pullUrl(String(spec.url || '').trim());
+      if (!rawUrl) return;
+      const info = toEmbed(rawUrl);
+      if (!info) return;
+      if (info.fixed && (Number.isFinite(spec.w) || Number.isFinite(spec.h))) {
+        info.fixed = { ...info.fixed, ...(Number.isFinite(spec.w) ? { w: spec.w } : {}), ...(Number.isFinite(spec.h) ? { h: spec.h } : {}) };
+      }
+      embeds.push(info);
+    });
+    if (embeds.length) groups.push({ body: entry.text || '', embeds });
+  });
+
+  for (let i = groups.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [groups[i], groups[j]] = [groups[j], groups[i]];
+  }
+
+  const items = groups.flatMap(g => g.embeds);
+
+  // shared helpers
+  function isNarrow(){
+    return window.matchMedia('(max-width:900px)').matches;
+  }
+
+  function makeEmpty(){
+    const e = document.createElement('p');
+    e.className = 'empty';
+    e.textContent = 'No work added yet.';
+    return e;
+  }
+
+  function makeNote(item){
+    const note = document.createElement('div');
+    note.className = 'note';
+    note.textContent = item.text;
+    const a = document.createElement('a');
+    a.href = item.url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = 'Open on Instagram';
+    note.appendChild(a);
+    return note;
+  }
+
+  function makeFrame(src, title, plain){
+    const frame = document.createElement('iframe');
+    frame.src = src;
+    frame.title = title || 'Embedded work';
+    frame.allowFullscreen = true;
+    if (!plain) {
+      frame.setAttribute('allow', 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen; web-share');
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.setAttribute('scrolling', 'no');
+    }
+    return frame;
+  }
+
+  // work page
+  const MEMBER_GAP = 20;
+  const TEXT_GAP = 40;
+  const TEXT_TARGET = 340;
+  let slides = [];
+  let index = 0;
+  let slideH = 0;
+  let builtNarrow = null;
+  let currentGroup = 0;
+
+  function memberSize(m){
+    const it = m.item;
+    if (it.kind === 'note') return { w: 300, h: 110 };
+    if (it.fixed) return { w: it.fixed.w, h: it.fixed.h };
+    if (it.landscape) return { w: 560, h: 315 };
+    return { w: 340, h: Math.round(340 * (it.ratio || 2)) };
+  }
+
+  function memberMaxScale(m){
+    const it = m.item;
+    if (it.kind === 'note' || it.fixed) return 1;
+    if (it.landscape) return 1.14;
+    return 1.6;
+  }
+
+  function buildMember(item){
+    const el = document.createElement('div');
+    el.className = 'member';
+    const member = { item, el, scaler: null, loaded: false };
+    if (item.kind === 'note') {
+      el.appendChild(makeNote(item));
+    } else {
+      const scaler = document.createElement('div');
+      scaler.className = 'scaler';
+      const fill = document.createElement('div');
+      fill.className = 'frame-fill';
+      scaler.appendChild(fill);
+      el.appendChild(scaler);
+      member.scaler = scaler;
+      const shield = document.createElement('div');
+      shield.className = 'shield';
+      shield.addEventListener('click', () => el.classList.add('awake'));
+      el.appendChild(shield);
+    }
+    return member;
+  }
+
+  function buildSlides(){
+    track.innerHTML = '';
+    slides = [];
+    const narrow = isNarrow();
+    builtNarrow = narrow;
+
+    groups.forEach((g, gi) => {
+      const chunks = narrow ? g.embeds.map(e => [e]) : [g.embeds];
+      chunks.forEach(chunk => {
+        const slide = document.createElement('div');
+        slide.className = 'slide';
+        const cluster = document.createElement('div');
+        cluster.className = 'cluster';
+        const members = chunk.map(buildMember);
+        members.forEach(m => cluster.appendChild(m.el));
+        slide.appendChild(cluster);
+
+        let info = null;
+        if (g.body && !narrow) {
+          info = document.createElement('div');
+          info.className = 'info';
+          const b = document.createElement('p');
+          b.className = 'body';
+          b.innerHTML = g.body;
+          info.appendChild(b);
+          slide.appendChild(info);
+        }
+
+        track.appendChild(slide);
+        slides.push({ group: gi, el: slide, cluster, info, members });
+      });
+    });
+  }
+
+  function loadMember(m){
+    if (m.loaded || m.item.kind === 'note') return;
+    m.loaded = true;
+    const frame = makeFrame(m.item.src, '', Boolean(m.item.plain));
+    frame.addEventListener('mouseleave', () => m.el.classList.remove('awake'));
+    if (m.item.transparent) frame.style.background = 'transparent';
+    m.scaler.querySelector('.frame-fill').replaceWith(frame);
+  }
+
+  function loadSlide(i){
+    const s = slides[i];
+    if (s) s.members.forEach(loadMember);
+  }
+
+  function unloadWork(){
+    slides.forEach(s => s.members.forEach(m => {
+      m.el.classList.remove('awake');
+      if (!m.loaded) return;
+      const frame = m.scaler.querySelector('iframe');
+      if (frame) {
+        const fill = document.createElement('div');
+        fill.className = 'frame-fill';
+        frame.replaceWith(fill);
+      }
+      m.loaded = false;
+    }));
+  }
+
+  function findMember(frame){
+    for (const s of slides) {
+      for (const m of s.members) {
+        if (m.el.contains(frame)) return { s, m };
+      }
+    }
+    return null;
+  }
+
+  function layoutSlide(s){
+    const narrow = isNarrow();
+    const W = stage.clientWidth;
+    const H = slideH;
+    const n = s.members.length;
+    const sizes = s.members.map(memberSize);
+    const sumW = sizes.reduce((a, z) => a + z.w, 0);
+    const maxH = Math.max(...sizes.map(z => z.h));
+    const kCap = Math.min(...s.members.map(memberMaxScale));
+    const availH = Math.max(160, H - 32);
+    const usable = narrow ? W - 16 : W - 48 - 130;
+    const gapTotal = MEMBER_GAP * (n - 1);
+    const fit = space => Math.max(0.2, Math.min(kCap, (space - gapTotal) / sumW, availH / maxH));
+
+    let k = fit(usable);
+    let showInfo = false;
+    let textW = 0;
+
+    if (s.info && !narrow) {
+      let kWith, tw;
+      if (n === 1) {
+        kWith = Math.max(0.2, Math.min(kCap, (usable - TEXT_GAP) / (2 * sizes[0].w), availH / maxH));
+        tw = Math.round(kWith * sizes[0].w);
+      } else {
+        tw = TEXT_TARGET;
+        kWith = fit(usable - tw - TEXT_GAP);
+      }
+      const ok = n === 1 ? kWith >= 0.85 * k : kWith >= 0.5;
+      if (ok) {
+        showInfo = true;
+        k = kWith;
+        textW = tw;
+      }
+    }
+
+    const clusterW = Math.round(k * sumW + gapTotal);
+    const clusterH = Math.round(k * maxH);
+    const total = (showInfo ? textW + TEXT_GAP : 0) + clusterW;
+    let startX = (W - total) / 2 + (narrow ? 0 : -40);
+    if (!narrow) {
+      startX = Math.min(startX, W - 130 - total);
+      startX = Math.max(startX, 48);
+    }
+    const clusterLeft = Math.round(startX + (showInfo ? textW + TEXT_GAP : 0));
+    const clusterTop = Math.round((H - clusterH) / 2);
+
+    s.cluster.style.left = clusterLeft + 'px';
+    s.cluster.style.top = clusterTop + 'px';
+    s.cluster.style.width = clusterW + 'px';
+    s.cluster.style.height = clusterH + 'px';
+
+    let x = 0;
+    s.members.forEach((m, i) => {
+      const z = sizes[i];
+      const w = Math.round(z.w * k);
+      const h = Math.round(z.h * k);
+      m.el.style.left = x + 'px';
+      m.el.style.top = (clusterH - h) + 'px';
+      m.el.style.width = w + 'px';
+      m.el.style.height = h + 'px';
+      if (m.scaler) {
+        m.scaler.style.width = z.w + 'px';
+        m.scaler.style.height = z.h + 'px';
+        m.scaler.style.transform = `scale(${k})`;
+      }
+      x += w + MEMBER_GAP;
+    });
+
+    if (s.info) {
+      s.info.style.display = showInfo ? '' : 'none';
+      if (showInfo) {
+        s.info.style.left = Math.round(startX) + 'px';
+        s.info.style.width = textW + 'px';
+        s.info.style.bottom = (H - clusterTop - clusterH) + 'px';
+        s.info.style.maxHeight = clusterH + 'px';
+      }
+    }
+  }
+
+  function applyState(){
+    const narrow = isNarrow();
+    clearAwake();
+    slides.forEach((s, i) => {
+      if (narrow || i === index) s.el.removeAttribute('inert');
+      else s.el.setAttribute('inert', '');
+      s.el.setAttribute('aria-hidden', narrow || i === index ? 'false' : 'true');
+    });
+    for (let i = index - 1; i <= index + 1; i++) loadSlide(i);
+    if (slides[index]) currentGroup = slides[index].group;
+    prevBtn.disabled = index === 0;
+    nextBtn.disabled = index === slides.length - 1;
+  }
+
+  function layout(){
+    const narrow = isNarrow();
+    if (builtNarrow !== narrow) {
+      unloadWork();
+      buildSlides();
+      const found = slides.findIndex(s => s.group === currentGroup);
+      index = found >= 0 ? found : 0;
+    }
+    stage.classList.toggle('native', narrow);
+    slideH = Math.max(200, stage.clientHeight);
+    slides.forEach(s => {
+      s.el.style.height = slideH + 'px';
+      layoutSlide(s);
+    });
+    if (narrow) {
+      track.style.transform = 'none';
+      stage.scrollTop = index * slideH;
+    } else {
+      stage.scrollTop = 0;
+      track.style.transform = `translateY(${-index * slideH}px)`;
+    }
+    applyState();
+  }
+
+  function go(n){
+    if (!slides.length) return;
+    index = Math.max(0, Math.min(slides.length - 1, n));
+    if (isNarrow()) {
+      stage.scrollTo({ top: index * slideH, behavior: 'smooth' });
+    } else {
+      track.style.transform = `translateY(${-index * slideH}px)`;
+    }
+    applyState();
+  }
+
+  // play page
+  const PLAY_GAP = 8;
+  const PLAY_FULL = 1.9;
+  let playRatio = PLAY_FULL;
+  let positionQueued = false;
+  let playObserver = null;
+  let playCells = [];
+  let playMetrics = { cols: 1, colW: 0 };
+
+  function clearAwake(){
+    document.querySelectorAll('.member.awake, .cell.awake').forEach(el => el.classList.remove('awake'));
+  }
+
+  function destroyPlay(){
+    if (playObserver) playObserver.disconnect();
+    playCells = [];
+    playGrid.innerHTML = '';
+    const old = playStage.querySelector('.empty');
+    if (old) old.remove();
+  }
+
+  function positionPlay(){
+    const { cols, colW } = playMetrics;
+    const heights = new Array(cols).fill(0);
+
+    playCells.forEach(c => {
+      let start = 0;
+      let top = Infinity;
+      for (let i = 0; i + c.span <= cols; i++) {
+        let t = 0;
+        for (let k = i; k < i + c.span; k++) t = Math.max(t, heights[k]);
+        if (t < top - 0.5) { top = t; start = i; }
+      }
+
+      const w = c.span * colW + (c.span - 1) * PLAY_GAP;
+      let h;
+
+      if (c.item.kind === 'note') {
+        h = 150;
+      } else {
+        let boxW, boxH, k;
+        if (c.item.fixed) {
+          boxW = c.item.fixed.w;
+          boxH = c.item.fixed.h;
+          k = w / boxW;
+        } else if (c.item.landscape) {
+          boxW = w;
+          boxH = Math.round(w * 9 / 16);
+          k = 1;
+        } else {
+          boxW = Math.max(326, w);
+          boxH = Math.round(boxW * playRatio);
+          k = w / boxW;
+        }
+        c.boxW = boxW;
+        h = Math.round(boxH * k);
+        c.scaler.style.width = boxW + 'px';
+        c.scaler.style.height = boxH + 'px';
+        c.scaler.style.transform = `scale(${k})`;
+      }
+
+      c.el.style.left = (start * (colW + PLAY_GAP)) + 'px';
+      c.el.style.top = top + 'px';
+      c.el.style.width = w + 'px';
+      c.el.style.height = h + 'px';
+
+      for (let k = start; k < start + c.span; k++) heights[k] = top + h + PLAY_GAP;
+    });
+
+    playGrid.style.height = (Math.max(0, ...heights) + 48) + 'px';
+  }
+
+  function queuePosition(){
+    if (positionQueued) return;
+    positionQueued = true;
+    requestAnimationFrame(() => {
+      positionQueued = false;
+      positionPlay();
+    });
+  }
+
+  function buildPlay(keepScroll){
+    const keep = keepScroll ? playStage.scrollTop : 0;
+    destroyPlay();
+
+    if (!items.length) {
+      playStage.appendChild(makeEmpty());
+      return;
+    }
+
+    const W = playStage.clientWidth;
+    const pad = W < 720 ? 16 : Math.round(Math.min(120, W * 0.06));
+    const inner = W - pad * 2;
+    const cols = Math.max(1, Math.min(5, Math.floor((inner + PLAY_GAP) / (220 + PLAY_GAP))));
+    playMetrics = { cols, colW: (inner - PLAY_GAP * (cols - 1)) / cols };
+    playGrid.style.setProperty('--pad', pad + 'px');
+
+    playObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const cell = entry.target;
+        const frame = makeFrame(cell.dataset.src, '', cell.dataset.plain === '1');
+        frame.addEventListener('mouseleave', () => cell.classList.remove('awake'));
+        if (cell.dataset.transparent === '1') frame.style.background = 'transparent';
+        cell.querySelector('.frame-fill').replaceWith(frame);
+        playObserver.unobserve(cell);
+      });
+    }, { root: playStage, rootMargin: '800px 0px' });
+
+    items.forEach(item => {
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      const entry = { item, el: cell, span: item.fixed ? Math.min(item.fixed.span || 2, cols) : (item.landscape ? Math.min(3, cols) : 1), scaler: null, boxW: 326 };
+
+      if (item.kind === 'note') {
+        cell.appendChild(makeNote(item));
+      } else {
+        const scaler = document.createElement('div');
+        scaler.className = 'scaler';
+        const fill = document.createElement('div');
+        fill.className = 'frame-fill';
+        scaler.appendChild(fill);
+        cell.appendChild(scaler);
+        entry.scaler = scaler;
+
+        const shield = document.createElement('div');
+        shield.className = 'shield';
+        shield.addEventListener('click', () => cell.classList.add('awake'));
+        cell.appendChild(shield);
+
+        cell.dataset.src = item.src;
+        if (item.plain) cell.dataset.plain = '1';
+        if (item.transparent) cell.dataset.transparent = '1';
+        playObserver.observe(cell);
+      }
+
+      playGrid.appendChild(cell);
+      playCells.push(entry);
+    });
+
+    positionPlay();
+    playStage.scrollTop = keep;
+  }
+
+  // embed height reports from Instagram and X
+  window.addEventListener('message', e => {
+    let host;
+    try { host = new URL(e.origin).hostname; } catch { return; }
+    const fromInstagram = host.endsWith('instagram.com');
+    const fromX = host.endsWith('twitter.com') || host.endsWith('x.com');
+    if (!fromInstagram && !fromX) return;
+    let data = e.data;
+    if (typeof data === 'string') {
+      try { data = JSON.parse(data); } catch { return; }
+    }
+    const frame = Array.from(document.getElementsByTagName('iframe')).find(f => f.contentWindow === e.source);
+    if (!frame) return;
+
+    if (fromX) {
+      const msg = data && data['twttr.embed'];
+      const param = msg && Array.isArray(msg.params) ? msg.params[0] : null;
+      if (!msg || msg.method !== 'twttr.private.resize' || !param || !Number.isFinite(Number(param.height))) return;
+      const newH = Math.ceil(Number(param.height));
+      const hit = findMember(frame);
+      if (hit && hit.m.item.fixed && Math.abs(hit.m.item.fixed.h - newH) > 2) {
+        hit.m.item.fixed.h = newH;
+        layoutSlide(hit.s);
+      }
+      const xc = playCells.find(x => x.el.contains(frame));
+      if (xc && xc.item.fixed && Math.abs(xc.item.fixed.h - newH) > 2) {
+        xc.item.fixed.h = newH;
+        queuePosition();
+      }
+      return;
+    }
+
+    if (!data || data.type !== 'MEASURE' || !data.details) return;
+    const height = Number(data.details.height);
+    if (!Number.isFinite(height) || height <= 0) return;
+
+    const hit = findMember(frame);
+    if (hit && hit.m.scaler) {
+      const w = parseFloat(hit.m.scaler.style.width);
+      const ratio = w > 0 ? height / w : 0;
+      if (ratio && Math.abs(ratio - (hit.m.item.ratio || 2)) > 0.01) {
+        hit.m.item.ratio = ratio;
+        layoutSlide(hit.s);
+      }
+    }
+
+    const c = playCells.find(x => x.el.contains(frame));
+    if (c && c.boxW) {
+      const ratio = height / c.boxW;
+      if (ratio > playRatio + 0.005 && ratio < 2.4) {
+        playRatio = ratio;
+        queuePosition();
+      }
+    }
+  });
+
+  // switching between work and play
+  let current = null;
+
+  function showRoute(){
+    const next = location.hash === '#play' ? 'play' : 'work';
+    if (next === current) return;
+    current = next;
+    linkWork.removeAttribute('aria-current');
+    linkPlay.removeAttribute('aria-current');
+    (next === 'play' ? linkPlay : linkWork).setAttribute('aria-current', 'page');
+
+    if (next === 'play') {
+      unloadWork();
+      stage.hidden = true;
+      playStage.hidden = false;
+      buildPlay();
+    } else {
+      destroyPlay();
+      playStage.hidden = true;
+      stage.hidden = false;
+      layout();
+    }
+  }
+
+  if (!items.length) {
+    nav.remove();
+    stage.appendChild(makeEmpty());
+  } else {
+    buildSlides();
+
+    stage.addEventListener('scroll', () => {
+      if (!isNarrow()) return;
+      const i = Math.max(0, Math.min(slides.length - 1, Math.round(stage.scrollTop / slideH)));
+      clearAwake();
+      if (i !== index) {
+        index = i;
+        applyState();
+      }
+    }, { passive:true });
+
+    prevBtn.addEventListener('click', () => go(index - 1));
+    nextBtn.addEventListener('click', () => go(index + 1));
+
+    let wheelLock = false;
+    stage.addEventListener('wheel', e => {
+      if (isNarrow()) return;
+      e.preventDefault();
+      if (wheelLock || Math.abs(e.deltaY) < 10) return;
+      wheelLock = true;
+      go(index + (e.deltaY > 0 ? 1 : -1));
+      setTimeout(() => { wheelLock = false; }, 700);
+    }, { passive:false });
+
+    let touchY = null;
+    stage.addEventListener('touchstart', e => {
+      if (isNarrow()) return;
+      touchY = e.touches[0].clientY;
+    }, { passive:true });
+    stage.addEventListener('touchend', e => {
+      if (touchY === null || isNarrow()) return;
+      const dy = touchY - e.changedTouches[0].clientY;
+      touchY = null;
+      if (Math.abs(dy) > 50) go(index + (dy > 0 ? 1 : -1));
+    }, { passive:true });
+  }
+
+  document.addEventListener('pointerdown', e => {
+    if (e.target.closest('.member.awake, .cell.awake')) return;
+    clearAwake();
+  });
+
+  playStage.addEventListener('scroll', clearAwake, { passive:true });
+
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      clearAwake();
+      return;
+    }
+    if (current !== 'work' || !slides.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); go(index + 1); }
+    if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); go(index - 1); }
+  });
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (current === 'work') layout();
+      if (current === 'play') buildPlay(true);
+    }, 150);
+  });
+
+  window.addEventListener('hashchange', showRoute);
+  showRoute();
+
+  // header name typing animation
+  (function(){
+    const el = document.getElementById('logoText');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const full = 'Amandeep Kaur';
+    const minLen = 'Aman'.length;
+    let len = full.length;
+    let forward = false;
+    function step(){
+      el.textContent = full.slice(0, len);
+      if (forward) {
+        if (len >= full.length) { forward = false; return setTimeout(step, 1100); }
+        len++; setTimeout(step, 110);
+      } else {
+        if (len <= minLen) { forward = true; return setTimeout(step, 900); }
+        len--; setTimeout(step, 70);
+      }
+    }
+    setTimeout(step, 1600);
+  })();
+</script>
+
+</body>
+</html>
