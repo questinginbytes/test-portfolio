@@ -395,8 +395,9 @@
 
   @media (max-width:800px){
     .wk{ --R:calc(var(--vh) * 0.18); --thumb:110px; }
+    .wk-ring, .wk-wheel{ display:none; }
     .wk-stage{
-      left:100px; right:20px; width:auto;
+      left:24px; right:24px; width:auto;
     }
     .wk-slide{ flex-direction:column; gap:14px; }
     .wk-thumb{ width:48px; height:48px; }
@@ -516,6 +517,13 @@
     .strip-heading{ font-size:0.7rem; }
     .strip-desc{ font-size:1.05rem; max-width:100%; }
 
+    .strip:not(.is-open):hover{ flex:1 1 0; }
+    .strip:not(.is-open):hover .strip-heading{ margin-bottom:0; }
+    .strip:not(.is-open):hover .strip-desc-wrap{ grid-template-rows:0fr; }
+    .strip:not(.is-open):hover .strip-desc{ opacity:0; transform:translateY(12px); }
+    .hats-footer-strip:not(.is-open):hover .hats-footer-heading{ margin-bottom:0; }
+    .hats-footer-strip:not(.is-open):hover .hats-footer-desc-wrap{ grid-template-rows:0fr; }
+    .hats-footer-strip:not(.is-open):hover .hats-footer-desc{ opacity:0; transform:translateY(8px); }
     .hats-section-title .main-title{ font-size:2.6rem; }
     .contact-footer .hats-section-title{ padding:28px 20px 16px; }
     .hats-footer{ height:auto; flex-direction:column; overflow:visible; }
@@ -708,6 +716,12 @@
     font-size:0.95rem;
   }
   /* SuperErgo on small screens */
+  /* rounded card is a shape behind the post, so the frame itself is never clipped or masked */
+  .se .slide.compact .member::before{ content:''; position:absolute; inset:0; border-radius:10px; background:#1c1f24; }
+  .se .slide.compact .member .scaler{ z-index:1; }
+  .se .slide.compact .member .shield{ z-index:2; }
+  .se .slide.compact .member iframe{ background:transparent; border-radius:0; }
+  .se .slide.compact .info{ padding-right:12px; scrollbar-width:thin; scrollbar-color:#555 transparent; }
   .se .slide.compact .body{ font-size:0.88rem; line-height:1.5; }
   .se .slide.compact .body img{ width:90px; margin:8px 0; }
   @media (max-width:760px){
@@ -1554,6 +1568,7 @@
     resizeTimer = setTimeout(relayout, delay);
   }
   window.addEventListener('resize', () => queueRelayout(150));
+  if ('ResizeObserver' in window) new ResizeObserver(() => queueRelayout(100)).observe(stage);
   window.addEventListener('orientationchange', () => {
     queueRelayout(150);
     setTimeout(relayout, 600);
@@ -1662,20 +1677,22 @@
   syncHeaderHeight();
   window.addEventListener('resize', syncHeaderHeight);
   window.addEventListener('orientationchange', syncHeaderHeight);
+  if ('ResizeObserver' in window) new ResizeObserver(syncHeaderHeight).observe(headerEl);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncHeaderHeight);
 
-  /* ---------- HATS: TAP ACCORDION (TOUCH) ---------- */
-  if (matchMedia('(hover: none)').matches) {
-    ['.strip', '.hats-footer-strip'].forEach(selector => {
-      const items = document.querySelectorAll(selector);
-      items.forEach(el => {
-        el.addEventListener('click', () => {
-          const wasOpen = el.classList.contains('is-open');
-          items.forEach(i => i.classList.remove('is-open'));
-          if (!wasOpen) el.classList.add('is-open');
-        });
+  /* ---------- HATS: TAP ACCORDION (touch devices and phone-width windows) ---------- */
+  const tapMode = () => matchMedia('(hover: none), (max-width: 640px)').matches;
+  ['.strip', '.hats-footer-strip'].forEach(selector => {
+    const items = document.querySelectorAll(selector);
+    items.forEach(el => {
+      el.addEventListener('click', () => {
+        if (!tapMode()) return;
+        const wasOpen = el.classList.contains('is-open');
+        items.forEach(i => i.classList.remove('is-open'));
+        if (!wasOpen) el.classList.add('is-open');
       });
     });
-  }
+  });
 
   /* ---------- ROUTER ---------- */
   const HOME = 'work';
