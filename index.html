@@ -397,7 +397,7 @@
     .wk{ --R:calc(var(--vh) * 0.18); --thumb:110px; }
     .wk-ring, .wk-wheel{ display:none; }
     .wk-stage{
-      left:24px; right:24px; width:auto;
+      left:24px; right:112px; width:auto;
     }
     .wk-slide{ flex-direction:column; gap:14px; }
     .wk-thumb{ width:48px; height:48px; }
@@ -405,12 +405,12 @@
     .wk h2{ font-size:1.25rem; }
     .wk-txt p{ font-size:.85rem; max-width:34ch; margin-top:6px; }
     .wk-label, .wk-cta{ font-size:.85rem; }
-    .wk-arrows{
-      right:16px; top:auto; bottom:calc(20px + env(safe-area-inset-bottom, 0px));
-      transform:none; flex-direction:row; gap:10px;
-    }
-    .wk-arrows button{ width:46px; height:46px; }
-    .wk-arrows svg{ width:22px; height:22px; }
+  }
+  @media (max-width:760px){
+    .wk-stage{ right:56px; }
+    .wk-arrows{ right:8px; gap:10px; }
+    .wk-arrows button{ width:38px; height:38px; }
+    .wk-arrows svg{ width:20px; height:20px; }
   }
   @media (prefers-reduced-motion:reduce){
     .wk-wheel, .wk-slide, .wk-slide.active, .wk-num{ transition:none; }
@@ -815,33 +815,21 @@
     <article class="wk-slide" data-go="superergo">
       <div class="wk-thumb"></div>
       <div class="wk-txt">
-        <div>
-          <h2>Find the <em>right</em> people</h2>
-          <p>Creators, artists, lifestyle and personal pages. I reached out, negotiated barter and onboarded them.</p>
-        </div>
-        <span class="wk-label">Sourcing, outreach, barter</span>
+        <h2>placeholder</h2>
       </div>
     </article>
 
     <article class="wk-slide" data-go="superergo">
       <div class="wk-thumb"></div>
       <div class="wk-txt">
-        <div>
-          <h2>Brief, refine, <em>go live</em></h2>
-          <p>I set the creative direction, shared references, went back and forth on WIP and saw each piece go live.</p>
-        </div>
-        <span class="wk-label">Brief, WIP, launch</span>
+        <h2>placeholder</h2>
       </div>
     </article>
 
     <article class="wk-slide" data-go="superergo">
       <div class="wk-thumb"></div>
       <div class="wk-txt">
-        <div>
-          <h2>Instagram, YouTube <em>&amp; LinkedIn</em></h2>
-          <p>I usually started from a creator's own work, then shaped it toward SuperErgo's visual language.</p>
-        </div>
-        <a class="wk-cta" data-page="superergo" href="#superergo">See the work</a>
+        <h2>placeholder</h2>
       </div>
     </article>
   </div>
@@ -898,6 +886,32 @@
 </section>
 
 <script>
+function wheelStepper(step){
+  let sum = 0, locked = false, prev = 0, last = 0, timer = null;
+  return e => {
+    const d = e.deltaY * (e.deltaMode === 1 ? 16 : 1);
+    const size = Math.abs(d), now = Date.now();
+    clearTimeout(timer);
+    timer = setTimeout(() => { locked = false; sum = 0; prev = 0; }, 140);
+    // a fresh push while the old momentum is still arriving
+    if (locked && now - last > 450 && size > prev * 1.5 && size > 8) { locked = false; sum = 0; }
+    prev = size;
+    if (locked) return;
+    sum += d;
+    if (Math.abs(sum) < 12) return;
+    locked = true;
+    last = now;
+    step(sum > 0 ? 1 : -1);
+    sum = 0;
+  };
+}
+
+// true when this box can still scroll in that direction
+function canScroll(el, dir){
+  if (!el || el.scrollHeight <= el.clientHeight + 1) return false;
+  return dir > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0;
+}
+
 (function(){
 
   // intro slide: always the first slide on the work page
@@ -1522,28 +1536,29 @@
     prevBtn.addEventListener('click', () => go(index - 1));
     nextBtn.addEventListener('click', () => go(index + 1));
 
-    let wheelLock = false;
+    const seWheel = wheelStepper(dir => go(index + dir));
+    let innerAt = 0;
     stage.addEventListener('wheel', e => {
-      const panel = e.target.closest && e.target.closest('.info, .intro');
-      if (panel && panel.scrollHeight > panel.clientHeight) return;
+      const panel = e.target.closest && e.target.closest('.slide.compact, .info, .intro');
+      if (canScroll(panel, e.deltaY)) { innerAt = Date.now(); return; }
       e.preventDefault();
-      if (wheelLock || Math.abs(e.deltaY) < 10) return;
-      wheelLock = true;
-      go(index + (e.deltaY > 0 ? 1 : -1));
-      setTimeout(() => { wheelLock = false; }, 700);
+      if (Date.now() - innerAt < 250) { innerAt = Date.now(); return; }
+      seWheel(e);
     }, { passive:false });
 
-    let touchY = null;
+    let touchY = null, touchPanel = null, couldDown = false, couldUp = false;
     stage.addEventListener('touchstart', e => {
-      const panel = e.target.closest && e.target.closest('.info, .intro');
-      if (panel && panel.scrollHeight > panel.clientHeight) { touchY = null; return; }
+      touchPanel = e.target.closest && e.target.closest('.slide.compact, .info, .intro');
+      couldDown = canScroll(touchPanel, 1);
+      couldUp = canScroll(touchPanel, -1);
       touchY = e.touches[0].clientY;
     }, { passive:true });
     stage.addEventListener('touchend', e => {
       if (touchY === null) return;
       const dy = touchY - e.changedTouches[0].clientY;
       touchY = null;
-      if (Math.abs(dy) > 50) go(index + (dy > 0 ? 1 : -1));
+      if (Math.abs(dy) <= 50 || (dy > 0 ? couldDown : couldUp)) return;
+      go(index + (dy > 0 ? 1 : -1));
     }, { passive:true });
   }
 
@@ -1586,7 +1601,6 @@
   const next = document.getElementById('wkNext');
   const last = slides.length - 1;
   let index = 0;
-  let lastStep = 0;
 
   const nums = slides.map((_, i) => {
     const b = document.createElement('button');
@@ -1622,23 +1636,17 @@
     const t = Math.max(0, Math.min(last, n));
     if (t === index) return;
     index = t;
-    lastStep = Date.now();
     render();
   }
 
   prev.addEventListener('click', () => go(index - 1));
   next.addEventListener('click', () => go(index + 1));
 
-  // mouse wheel / trackpad: one step per gesture, momentum ignored
-  let wheelLock = false, wheelTimer = null;
+  // mouse wheel / trackpad: one step per gesture
+  const wkWheelStep = wheelStepper(dir => go(index + dir));
   root.addEventListener('wheel', e => {
     e.preventDefault();
-    if (Math.abs(e.deltaY) < 4) return;
-    clearTimeout(wheelTimer);
-    wheelTimer = setTimeout(() => { wheelLock = false; }, 160);
-    if (wheelLock || Date.now() - lastStep < 500) return;
-    wheelLock = true;
-    go(index + (e.deltaY > 0 ? 1 : -1));
+    wkWheelStep(e);
   }, { passive:false });
 
   // touch swipe
