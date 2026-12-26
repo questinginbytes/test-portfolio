@@ -716,8 +716,7 @@
     font-size:0.95rem;
   }
   /* SuperErgo on small screens */
-  /* rounded card is a shape behind the post, so the frame itself is never clipped or masked */
-  .se .slide.compact .member::before{ content:''; position:absolute; inset:0; border-radius:10px; background:#1c1f24; }
+  /* no card behind the posts; posts side by side, text below */
   .se .slide.compact .member .scaler{ z-index:1; }
   .se .slide.compact .member .shield{ z-index:2; }
   .se .slide.compact .member iframe{ background:transparent; border-radius:0; }
@@ -1235,7 +1234,11 @@ function canScroll(el, dir){
   function loadMember(m){
     if (m.loaded || m.item.kind === 'note') return;
     m.loaded = true;
-    const frame = makeFrame(m.item.workSrc || m.item.src, '', Boolean(m.item.plain));
+    let src = m.item.workSrc || m.item.src;
+    const bare = Boolean(m.el.closest('.compact')) && src.includes('instagram.com');
+    if (bare && !src.endsWith('/')) src += '/';
+    const frame = makeFrame(src, '', bare || Boolean(m.item.plain));
+    if (bare) frame.setAttribute('scrolling', 'no');
     frame.addEventListener('mouseleave', () => m.el.classList.remove('awake'));
     if (m.item.transparent) frame.style.background = 'transparent';
     m.scaler.querySelector('.frame-fill').replaceWith(frame);
@@ -1314,6 +1317,43 @@ function canScroll(el, dir){
     return { k: best.k, pos, w: gridW, h: gridH };
   }
 
+  // small screens: posts side by side on the top half, text underneath.
+  // Instagram keeps a 340px frame (like on desktop) and is only scaled down. On phones it
+  // draws the post about 220px wide, so the box is that wide and the clear rest may overhang.
+  function layoutColumn(s, W){
+    const H = slideH, padX = 16, padY = 12, gap = 12;
+    const UW = Math.max(160, W - padX - 56);
+    const frames = s.members.map(m => {
+      const it = m.item;
+      if (it.kind === 'embed' && it.src.includes('instagram.com')) {
+        const h = Math.min(760, Math.max(560, Math.round(it.ratio ? 340 * it.ratio : 560)));
+        return { w: 340, h, box: 220 };
+      }
+      const z = memberSize(m);
+      return { w: z.w, h: z.h, box: z.w };
+    });
+    const EH = s.info ? Math.round((H - padY * 2 - gap) * 0.5) : H - padY * 2;
+    const plan = bestRows(frames.map(f => ({ w: f.box, h: f.h })), UW, EH, COMPACT_GAP, Math.min(...s.members.map(memberMaxScale)));
+    const k = plan.k;
+    Object.assign(s.cluster.style, {
+      left: Math.round(padX + (UW - plan.w) / 2) + 'px',
+      top: Math.round(padY + (EH - plan.h) / 2) + 'px',
+      width: plan.w + 'px', height: plan.h + 'px'
+    });
+    s.members.forEach((m, i) => {
+      const f = frames[i];
+      Object.assign(m.el.style, {
+        left: plan.pos[i].x + 'px', top: plan.pos[i].y + 'px',
+        width: Math.round(f.box * k) + 'px', height: Math.round(f.h * k) + 'px'
+      });
+      if (m.scaler) Object.assign(m.scaler.style, { width: f.w + 'px', height: f.h + 'px', transform: `scale(${k})` });
+    });
+    if (s.info) {
+      const top = padY + EH + gap;
+      Object.assign(s.info.style, { display:'', left: padX + 'px', width: UW + 'px', top: top + 'px', bottom:'auto', maxHeight: Math.max(60, H - top - padY) + 'px' });
+    }
+  }
+
   function layoutSlide(s){
     const W = stage.clientWidth;
     const H = slideH;
@@ -1354,24 +1394,12 @@ function canScroll(el, dir){
     let pos, clusterW, clusterH, clusterLeft, clusterTop;
     let infoBox = null;
 
+    s.el.classList.toggle('compact', compact);
     if (compact) {
-      // small screens: posts become small bento boxes on top, text on the lower half
-      const padX = 16, padY = 12, reserve = 56, gap = 12;
-      const UW = Math.max(160, W - padX - reserve);
-      const hasText = Boolean(s.info);
-      const EH = hasText ? Math.round((H - padY * 2 - gap) * 0.5) : H - padY * 2;
-      const plan = bestRows(sizes, UW, EH, COMPACT_GAP, kCap);
-      k = plan.k;
-      pos = plan.pos;
-      clusterW = plan.w;
-      clusterH = plan.h;
-      clusterLeft = Math.round(padX + (UW - clusterW) / 2);
-      clusterTop = Math.round(padY + (EH - clusterH) / 2);
-      if (hasText) {
-        const top = padY + EH + gap;
-        infoBox = { left: padX, top, width: UW, maxH: Math.max(60, H - top - padY) };
-      }
-    } else {
+      layoutColumn(s, W);
+      return;
+    }
+    {
       clusterW = Math.round(k * sumW + gapTotal);
       clusterH = Math.round(k * maxH);
       const total = (showInfo ? textW + TEXT_GAP : 0) + clusterW;
@@ -1392,7 +1420,6 @@ function canScroll(el, dir){
       }
     }
 
-    s.el.classList.toggle('compact', compact);
     s.cluster.style.left = clusterLeft + 'px';
     s.cluster.style.top = clusterTop + 'px';
     s.cluster.style.width = clusterW + 'px';
@@ -1455,6 +1482,8 @@ function canScroll(el, dir){
   function go(n){
     if (!slides.length) return;
     index = Math.max(0, Math.min(slides.length - 1, n));
+    slides[index].el.scrollTop = 0;
+    slides[index].el.scrollTop = 0;
     track.style.transform = `translateY(${-index * slideH}px)`;
     applyState();
   }
