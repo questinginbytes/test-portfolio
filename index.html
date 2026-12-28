@@ -24,7 +24,6 @@
     --black:#111111;
     --white:#ffffff;
     --pink:#e6197a;
-    --gap:0;
     --header-h:84px;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
@@ -60,6 +59,7 @@
     animation:blink 1s step-start infinite;
   }
   @keyframes blink{ 50%{ opacity:0; } }
+  @media (prefers-reduced-motion:reduce){ .logo .cursor{ animation:none; } }
   nav ul{
     display:flex;
     list-style:none;
@@ -278,7 +278,6 @@
     --line:#e6e6e6;
     --R:calc((var(--vh) - var(--header-h)) / 2);
     --cx:calc(var(--R) * -0.56);
-    --thumb:calc(var(--R) * 0.36);
     --ease:cubic-bezier(.7,0,.2,1);
     position:relative;
     height:calc(var(--vh) - var(--header-h));
@@ -394,7 +393,7 @@
   .wk-arrows svg{ width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 
   @media (max-width:800px){
-    .wk{ --R:calc(var(--vh) * 0.18); --thumb:110px; }
+    .wk{ --R:calc(var(--vh) * 0.18); }
     .wk-ring, .wk-wheel{ display:none; }
     .wk-stage{
       left:24px; right:112px; width:auto;
@@ -716,6 +715,9 @@
     font-size:0.95rem;
   }
   /* SuperErgo on small screens */
+  .se .slide.roomy{ overflow-y:auto; overscroll-behavior:contain; }
+  .se .slide.roomy .info{ overflow:visible; padding-bottom:16px; }
+  .se .cluster.swipe{ overflow-x:auto; overflow-y:hidden; }
   /* no card behind the posts; posts side by side, text below */
   .se .slide.compact .member .scaler{ z-index:1; }
   .se .slide.compact .member .shield{ z-index:2; }
@@ -743,9 +745,9 @@
   <div class="logo" id="logo"><span id="logoText">Aman</span><span class="cursor">|</span></div>
   <nav>
     <ul>
-      <li><a data-page="hats">Hats</a></li>
-      <li><a data-page="work">Work</a></li>
-      <li><a data-page="contact">Contact</a></li>
+      <li><a href="#hats" data-page="hats">Hats</a></li>
+      <li><a href="#work" data-page="work">Work</a></li>
+      <li><a href="#contact" data-page="contact">Contact</a></li>
     </ul>
   </nav>
 </header>
@@ -754,7 +756,7 @@
 <section id="hats" class="page">
   <div class="hats-page-wrap">
     <div class="strip-row">
-      <div class="strip">
+      <div class="strip" tabindex="0">
         <div class="placeholder-fill card-bg-1">
           <div class="strip-heading">Creative Strategist</div>
           <div class="strip-desc-wrap">
@@ -763,7 +765,7 @@
         </div>
       </div>
 
-      <div class="strip">
+      <div class="strip" tabindex="0">
         <div class="placeholder-fill card-bg-2">
           <div class="strip-heading">Campaign Storyboarder</div>
           <div class="strip-desc-wrap">
@@ -772,7 +774,7 @@
         </div>
       </div>
 
-      <div class="strip">
+      <div class="strip" tabindex="0">
         <div class="placeholder-fill card-bg-3">
           <div class="strip-heading">Brand Marketer</div>
           <div class="strip-desc-wrap">
@@ -781,7 +783,7 @@
         </div>
       </div>
 
-      <div class="strip">
+      <div class="strip" tabindex="0">
         <div class="placeholder-fill card-bg-5">
           <div class="strip-heading">Art Director</div>
           <div class="strip-desc-wrap">
@@ -811,21 +813,21 @@
       </div>
     </article>
 
-    <article class="wk-slide" data-go="superergo">
+    <article class="wk-slide">
       <div class="wk-thumb"></div>
       <div class="wk-txt">
         <h2>placeholder</h2>
       </div>
     </article>
 
-    <article class="wk-slide" data-go="superergo">
+    <article class="wk-slide">
       <div class="wk-thumb"></div>
       <div class="wk-txt">
         <h2>placeholder</h2>
       </div>
     </article>
 
-    <article class="wk-slide" data-go="superergo">
+    <article class="wk-slide">
       <div class="wk-thumb"></div>
       <div class="wk-txt">
         <h2>placeholder</h2>
@@ -859,10 +861,10 @@
       <div class="main-title">Hats I Wear</div>
     </div>
     <footer class="hats-footer">
-      <div class="hats-footer-strip"><div class="hats-footer-fill card-bg-1"><div class="hats-footer-heading">Creative Strategist</div><div class="hats-footer-desc-wrap"><div class="hats-footer-desc">I map out business logic before visuals start.</div></div></div></div>
-      <div class="hats-footer-strip"><div class="hats-footer-fill card-bg-2"><div class="hats-footer-heading">Campaign Storyboarder</div><div class="hats-footer-desc-wrap"><div class="hats-footer-desc">I protect pre-production budgets by locking in vision early.</div></div></div></div>
-      <div class="hats-footer-strip"><div class="hats-footer-fill card-bg-3"><div class="hats-footer-heading">Brand Marketer</div><div class="hats-footer-desc-wrap"><div class="hats-footer-desc">I run creator collaborations from first pitch to final post.</div></div></div></div>
-      <div class="hats-footer-strip"><div class="hats-footer-fill card-bg-5"><div class="hats-footer-heading">Art Director</div><div class="hats-footer-desc-wrap"><div class="hats-footer-desc">Overseeing the complete visual narrative.</div></div></div></div>
+      <div class="hats-footer-strip" tabindex="0"><div class="hats-footer-fill card-bg-1"><div class="hats-footer-heading">Creative Strategist</div><div class="hats-footer-desc-wrap"><div class="hats-footer-desc">I map out business logic before visuals start.</div></div></div></div>
+      <div class="hats-footer-strip" tabindex="0"><div class="hats-footer-fill card-bg-2"><div class="hats-footer-heading">Campaign Storyboarder</div><div class="hats-footer-desc-wrap"><div class="hats-footer-desc">I protect pre-production budgets by locking in vision early.</div></div></div></div>
+      <div class="hats-footer-strip" tabindex="0"><div class="hats-footer-fill card-bg-3"><div class="hats-footer-heading">Brand Marketer</div><div class="hats-footer-desc-wrap"><div class="hats-footer-desc">I run creator collaborations from first pitch to final post.</div></div></div></div>
+      <div class="hats-footer-strip" tabindex="0"><div class="hats-footer-fill card-bg-5"><div class="hats-footer-heading">Art Director</div><div class="hats-footer-desc-wrap"><div class="hats-footer-desc">Overseeing the complete visual narrative.</div></div></div></div>
     </footer>
   </div>
 </section>
@@ -920,67 +922,22 @@ function canScroll(el, dir){
     lead: "I managed lifestyle, UGC, and creative collaborations end-to-end on Instagram, YouTube, LinkedIn, and X.",
     campaigns: "The campaigns surrounded office chairs, sit and stand desks, and accessories.",
     salesLead: "Since I joined close to the festive season, my work involved preparing for sales on",
-    sales: ["Diwali", "Black Friday", "Christmas", "New Year"]
+    sales: ["Diwali", "Black Friday", "Christmas", "New Year"],
+    selection: "Worked on 70+ collaborations within 5 months."
   };
 
   // embeds: one entry per creator, with all of that creator's embeds and one description text
   const EMBED_LINKS = [
-    // Creator: Shreyas koli (@shreyk31 and YouTube Short)
-    { order: 2, urls: ["https://www.instagram.com/reel/DfJaOxOMTaU/", "https://www.youtube.com/shorts/Tqm8g6-0jH0"], text: "I came across Shreyas' page first through a 3D printing reel of creating the insane quantity of 150 fidget clickers.\n\nAsked him if he'd be interested in working with SuperErgo, and led the brief with these cute Smiski characters at work -<img src='SuperErgo portfolio media/Shreyas/img1.jpeg' alt='Smiski characters at work'>Shreyas worked on sketching a new character, and we moved on to deciding what kind of gestures/activity it should be doing.\n\nNear the end of the concept phase, Shreyas shared and I mixed and matched some of our ideas. The characters became his employees and he filmed some awesome BTS and pictures of the characters sitting on The Novice chair." },
-    // Creator: Saurika (@filmwithsau)
-    { urls: ["https://www.instagram.com/p/DfG_yjECEY8/"], text: "Saurika's IG is full of beautiful aesthetic minimalism, and we worked together towards capturing the same for The Novice chair.\n\nShe took charge to shoot stories and pictures based on our discussion, in different angles and setups." },
-    // Creator: Nami (@nami.archive_, two posts)
-    { urls: ["https://www.instagram.com/reel/DfFIWl2TGxG/", "https://www.instagram.com/reel/De1xxg1Ti4G/"], text: "Nami does some awesome creative work, and I took a reference from her own page of a projection mapping reel she had previously done, curious if something like that can be explored on The Novice chair.\n\nShe agreed and tested some designs, and we went back and forth to exchange images during the WIP phase.\n\nThe concept worked in a futuristic kind of way - booting up the chair." },
-    // Creator: Kajal Agrawal (@kajal.bindiya_ and YouTube Short)
-    { urls: ["https://www.instagram.com/reel/DfAD6MLtwOg/", "https://www.youtube.com/shorts/b6OMxFERb14"], text: "Kajal has an incredible art style and I asked if she'd be interested in creating an illustration on top of an IRL image of The Novice chair.\n\nWe pivoted to using some 3D renders to make sure high-quality angles are available.\n\nThe copy that went along was in Hindi and English, our tag \"Work Better.\" Kajal created both static and animated versions, and we made it live as a collab." },
-    // Creator: Aiswarya (@huesofdays)
-    { urls: ["https://www.instagram.com/reel/De9SXa1Aci2/"], text: "Aiswarya's page had very homey content, and with the same vibe in mind, I approached her for creating a reel and carousel on her IG and YT.\n\nShe featured The Novice chair in her work setup in the same relaxed and homey style we discussed.\n\nLink to YT - <a href='https://youtube.com/shorts/ApvtH7vcUTU?si=6Ruoiysv8Oz8tqm3' target='_blank' rel='noopener'>https://youtube.com/shorts/ApvtH7vcUTU?si=6Ruoiysv8Oz8tqm3</a>" },
-    // Creator: Yuki (@05s.yuki)
-    { urls: ["https://www.instagram.com/reel/De9U9t4JEbt/"], text: "Yuki's page makes a strong first impression, as it dawned on me her username literally calls for giving her 5 secs to keep the audience going. And that it did.\n\nWe paired her study setup with a color that matched her aesthetic - The Pink Novice.\n\nThe deliverables we discussed were focused on creating the way she already does." },
-    // Creator: Suhita Sultana (@suhita.studio and YouTube Short)
-    { order: 9, urls: ["https://www.instagram.com/reel/De9IOI6zSMM/", "https://www.youtube.com/shorts/ZtrqII5B5yQ"], text: "Suhita has wonderful painting skills and a wonderful studio.\n\nWe discussed featuring both on a collab reel.\n\nThe Grey Novice suited her overall aesthetic super well, and the final result turned out like this." },
-    // Creator: Roshan (@roshan_0019)
-    { urls: ["https://www.instagram.com/p/De59iEOjcSf/"], text: "Working with Roshan was a big experience for me.\n\nIt was the first time I looked at art not just as a personal hobby, but something that showcased both the artist and the brand in a manner desired by both.\n\nWith guidance from Shankuk (Brand Head) and open discussion with Roshan, we reached that balance." },
-    // Creator: Ayushi (@ayushisariadraws)
-    { urls: ["https://www.instagram.com/reel/De9OzWtO8_I/"], text: "If your IG is full of art reels, there's a big chance you came across Ayushi's work. One that many recognise her by is art grids.\n\nI shared references with her and we locked in the sketch quickly.\n\nIt was awesome working with her and surreal to see the final art grid." },
-    // Creator: Adhiraj (YouTube)
-    { urls: ["https://www.youtube.com/embed/trutaD-B6Vo?start=269"], text: "Adhiraj's YT is a mix of creative work, student life, aesthetic vlogs and also unfiltered vlogs.\n\nWe set out to work on an integrated video, and he captured a truly unfiltered, somewhat chaotic and super fun process of unboxing and assembling The Novice chair." },
-    // Creator: Arundhati (@arundhati._.i)
-    { order: 11, urls: ["https://www.instagram.com/p/DfKEm3MFI9v/"], text: "Arundhati's page and her portfolio have a wide range of work. As I usually prefer, I led the conversation with one of her own works as inspiration.\n\nWe pivoted that idea, switched to exploring more and Arundhati took charge. She shared 2 concept sketches. One very GenZ and the other is the one you see.\n\nThe color profile was changed based on the aspirational and inspiring vibes at the ending of Kpop Demon Hunters. Something that struck me as an apt comparison after I saw her out-of-the-world concept of the chair as a stage.\n\nHere's that specific moment from KPDH -<img src='SuperErgo portfolio media/Arundhati/kpdh.jpg' alt='Moment from KPDH'>" },
-    // Creator: Nobo (two LinkedIn posts)
-    { order: 3, urls: ["https://www.linkedin.com/embed/feed/update/urn:li:share:7523029178741383168?collapsed=1", "https://www.linkedin.com/embed/feed/update/urn:li:share:7523391837512818688?collapsed=1"], text: "Working with Nobo ft. 🚗 Kaddu and Imli was super fun.\n\nA device failed at an inconvenient moment, and Nobo kept the work moving.\n\nWe had started the discussion with an illustration, but we were quick to turn this into a concept that has to include her cats.<img src='SuperErgo portfolio media/Nobo/kaddu and imli.jpg' alt='Kaddu and Imli'>There are two backgrounds explored, one based on an elegant vibe, while the other is more digital." },
-    // Creator: Vedansh (@vdnxh_ and YouTube)
-    { order: 8, urls: ["https://www.instagram.com/reel/DfPT6SqRdfW/", "https://www.youtube.com/embed/0bTU00ntyi0"], text: "Working with Vedansh brought me the opportunity to broaden my own experience. He had presented a concept based on the reel I referenced when I did outreach.\n\nIt was built up smoothly from there to the last step of adding text according to brand guidelines.\n\nVedansh and I did some back-and-forth on the background's color and some effects, which was a cool experience.\n\nVedansh put a great deal of effort into this edit. Here's a glimpse of that BTS: <a href='https://www.instagram.com/p/DfP4JJnT-Af/' target='_blank' rel='noopener'>https://www.instagram.com/p/DfP4JJnT-Af/</a>" },
-    // Creator: Avni (@all.thingsav)
-    { urls: ["https://www.instagram.com/reel/DfZZrWMg2Ze/"], text: "Avni has such a beautiful aesthetic and one such post is how I first came across her page.\n\nAnd above all, she understands the perspective of a brand. Working with her was an awesome experience.\n\nWe went through a revision on the sequence of clips in the reel before locking in this final result." },
-    // Creator: Dona (YouTube)
-    { urls: ["https://www.youtube.com/embed/r7ajnVH8vZU?start=320"], text: "Dona makes faceless vlogs with no voiceover, and they have a very calming quality to them.\n\nWe planned to integrate the unboxing, assembly, and usage of the chair in the vlog.\n\nThe process was smooth, and this is the result." },
-    // Creator: Aadesh Ramraje (@curlydrawsss)
-    { order: 1, urls: ["https://www.instagram.com/p/DgCudiEFJWU/"], text: "My favorite part of this opportunity has been the chance to work with people in the artistic field who I had admired but get to talk to and see their process behind the scenes and brainstorm with them.\n\nThe collab with Aadesh was approached with the thought that SuperErgo's chair should be a part of it and the \"ergonomics\" category should be communicated visually through the characters' poses.\n\nThis collab was paced slowly and over the course of a month, Aadesh showed two concepts, we took half of each forward, changed the background, paid attention to the chair's anatomy, and this is the result.<img src='SuperErgo portfolio media/Aadesh/poses.jpg' alt='Poses'>" },
-    // Creator: Siddhi and Akash (@phaserbeats_)
-    { urls: ["https://www.instagram.com/reel/DgFTMj7spoM/"], text: "I came across Siddhi's work through a liquid metal 3D reel. My initial inspiration was to try something similar with SuperErgo's logo.\n\nSiddhi and Akash were confident in creating good realistic backgrounds, so for the 3D we pivoted from the logo to a realistic background.\n\nFor the 3D animation of the same, we then pivoted from an elevator transition to a speed ramp style.\n\nAfter exchanging ideas on Pinterest and talking it through, we settled on syncing the reel to a selected song." },
-    // Creator: Om (@om_karandikar and YouTube Short)
-    { order: 7, urls: ["https://www.instagram.com/reel/DgFcDvqRU7x/", "https://www.youtube.com/shorts/vbzqu9idHvk"], text: "Om is a multidisciplinary designer, and evidently his portfolio has a range of work.\n\nInteractive coding sat in front of my mind as I did the outreach, which turned into a collab to showcase SuperErgo's chair's 3D model in a burst animation while incorporating all available colors of The Novice." },
-    // Creator: Bhumika (@mountain.kiddd, two posts)
-    { order: 10, urls: ["https://www.instagram.com/reel/DgH4LW7TrzZ/", "https://www.instagram.com/p/DghupsQCCc8/"], text: "I found Bhumika's IG near Diwali when she was doing a house cleaning reel.\n\nThe natural lighting around her space is unreal, and we aimed to capture our reel and carousel in the same warm setup.\n\nOver the course of a month, with delivery of the chair, shooting the video, music selection, and pictures, this beautiful lifestyle moment was captured." },
-    // Creator: Lavanesh Sankaran (@lavanesh07 and LinkedIn)
-    { urls: ["https://www.instagram.com/reel/DgIULyNzA6v/", "https://www.linkedin.com/embed/feed/update/urn:li:share:7530624233169821698?collapsed=1"], text: "Lavanesh had an exciting \"shape challenge\" series where he would turn objects and logos into something else, and comics were a common feature of this transformation.\n\nSo for the upcoming Tuesday, we planned to use The Novice chair as the shape. Lavanesh turned it into the Batmobile.\n\nWe discussed both our opinions on the concept, connected over DC, and soon the post was live." },
-    // Creator: Vallabh Salgaonkar (@thelilsalgaonkar)
-    { urls: ["https://www.instagram.com/reel/DgNK0IhiC5v/"], text: "Vallabh has a distinct content style, with an editing, font, and script style he has maintained uniformly on his page.\n\nWe worked on ensuring that it stays the same, and spent most of our time working on the script and a hook.\n\nThe filming and editing were completed in the following week, and Vallabh created two versions, one that used his font and another that used SuperErgo's." },
-    // Creator: Aditi (@additti__)
-    { urls: ["https://www.instagram.com/p/DgRarOyCOjj/"], text: "Aditi has multiple art styles on her page, and upon outreach our first step was to decide on an illustration moodboard, sketch, and its art style.\n\nWe picked a crayon-like brush and a nostalgic inner-child theme for it." },
-    // Creator: Ar. Ritika Rathore (@studio_articulation)
-    { urls: ["https://www.instagram.com/reel/DgSSX4Lts1-/"], text: "Ritika shares architect insights on her Instagram, and it is very obviously a profession that demands long sitting hours, not just from its practitioners but also the students.\n\nWe planned her reels around her new studio and matched our Parisian Pink chair to her interior." },
     // Creator: Ruchit (@ideories, two posts)
-    { order: 6, urls: ["https://www.instagram.com/reel/DgSaci_Kic9/", "https://www.instagram.com/p/Dgh3oOroyxV/"], text: "Ruchit is a 3D artist, and I reached out thinking of a specific style of 3D I saw on his page.\n\nI had the coolest time directing the scenes of our reel and carousel, making the two posts a continuous story from day to night.\n\nIt was awesome working with him, and getting to see what goes on in Blender as he rigged the character, created assets for the scenes, and rendered these beautiful visuals." },
-    // Creator: Rajyasree Sarkar (@rajyasree.cugo)
-    { urls: ["https://www.instagram.com/p/DgnJN9yjbJ9/"], text: "Rajyasree has a theme of adding greenery and animals to her illustrations, which was one of the things I noted on her page.\n\nTo naturally integrate that with an illustration that has to feature a chair, she proposed a fantasy theme.\n\nI took it forward to the dimensions of the illustrations and to communicating the overall vibe we wish to capture.\n\nRajyasree created a long horizontal layout and recorded her process, which we posted as a carousel." },
+    { order: 1, urls: ["https://www.instagram.com/reel/DgSaci_Kic9/", "https://www.instagram.com/p/Dgh3oOroyxV/"], text: "Ruchit is a 3D artist, and I reached out thinking of a specific style of 3D I saw on his page.\n\nI had the coolest time directing the scenes of our reel and carousel, making the two posts a continuous story from day to night.\n\nIt was awesome working with him, and getting to see what goes on in Blender as he rigged the character, created assets for the scenes, and rendered these beautiful visuals." },
+    // Creator: Aadesh Ramraje (@curlydrawsss)
+    { order: 2, urls: ["https://www.instagram.com/p/DgCudiEFJWU/"], text: "My favorite part of this opportunity has been the chance to work with people in the artistic field who I had admired but get to talk to and see their process behind the scenes and brainstorm with them.\n\nThe collab with Aadesh was approached with the thought that SuperErgo's chair should be a part of it and the \"ergonomics\" category should be communicated visually through the characters' poses.\n\nThis collab was paced slowly and over the course of a month, Aadesh showed two concepts, we took half of each forward, changed the background, paid attention to the chair's anatomy, and this is the result.<img src='SuperErgo portfolio media/Aadesh/poses.jpg' alt='Poses'>" },
     // Creator: Atul Khola (X, LinkedIn and Instagram)
-    { order: 5, urls: ["https://x.com/pixelandpump/status/2130518912806846575", { url: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7536288105667051520?collapsed=1", h: 539 }, { url: "https://www.instagram.com/reel/DgtvoM1Bx5W/", captioned: true }], text: "Atul is a designer I've admired for long. I came across his work when I started following his former role at Zero.\n\nIt was a moment of excitement to find a brand fit across his socials and reach out with the prospect of cross-posting his review on The Director chair on LI, IG, and X.\n\nWe kept the format of his review open, and seeing this adorable video was such a pleasant surprise!" },
+    { order: 3, urls: ["https://x.com/pixelandpump/status/2130518912806846575", { url: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7536288105667051520?collapsed=1", h: 539 }, { url: "https://www.instagram.com/reel/DgtvoM1Bx5W/", captioned: true }], text: "Atul is a designer I've admired for long. I came across his work when I started following his former role at Zero.\n\nIt was a moment of excitement to find a brand fit across his socials and reach out with the prospect of cross-posting his review on The Director chair on LI, IG, and X.\n\nWe kept the format of his review open, and seeing this adorable video was such a pleasant surprise!" },
     // Creator: Shreya (YouTube, Slow Sanctuary)
     { order: 4, urls: ["https://www.youtube.com/embed/qRGpc3gGVdE", "https://www.instagram.com/p/DhFwbnXJBi-/"], text: "Shreya runs Solitude and her YT channel, Slow Sanctuary, and her vlogs have a very calming, slow-living, patient feel to them.\n\nShe had been planning to upgrade her space to accommodate her stationery shop, Solitude. We collaborated on that integrated video, featuring The Director chair in the color she preferred.\n\nAfter writing a script and adding some annotations and notes, Shreya filmed and edited the vlog within a week, and we made it live that weekend.\n\nThe second part of our collab was a reel. We took a short break and set out to make the reel live within the next two weeks, this time aiming for a no-voiceover format with stitched B-rolls." },
-    // Creator: Sanjana (@sanjana.voona)
-    { urls: ["https://www.instagram.com/reel/Dg9c5PgIT0l/"], text: "With Sanjana we realigned twice, first with Classic Desk SE and then The Novice. Sanjana filmed this as an ad reel, we changed some 2-3 sec footage to adjust lighting in two scenes, and then this was ready to go live with a pre-Christmas spirit." },
+    // Creator: Shreyas koli (@shreyk31 and YouTube Short)
+    { order: 5, urls: ["https://www.instagram.com/reel/DfJaOxOMTaU/", "https://www.youtube.com/shorts/Tqm8g6-0jH0"], text: "I came across Shreyas' page first through a 3D printing reel of creating the insane quantity of 150 fidget clickers.\n\nAsked him if he'd be interested in working with SuperErgo, and led the brief with these cute Smiski characters at work -<img src='SuperErgo portfolio media/Shreyas/img1.jpeg' alt='Smiski characters at work'>Shreyas worked on sketching a new character, and we moved on to deciding what kind of gestures/activity it should be doing.\n\nNear the end of the concept phase, Shreyas shared and I mixed and matched some of our ideas. The characters became his employees and he filmed some awesome BTS and pictures of the characters sitting on The Novice chair." },
   ];
 
   // page elements
@@ -1199,6 +1156,7 @@ function canScroll(el, dir){
       else if (n === last - 1) sub.appendChild(document.createTextNode(', and '));
     });
     sub.appendChild(document.createTextNode('.'));
+    add('p', 'intro-sub', INTRO.selection).style.marginTop = '14px';
     introSlide.appendChild(introBox);
     track.appendChild(introSlide);
     slides.push({ group: -1, el: introSlide, cluster: null, info: null, members: [], intro: true });
@@ -1321,7 +1279,7 @@ function canScroll(el, dir){
   // Instagram keeps a 340px frame (like on desktop) and is only scaled down. On phones it
   // draws the post about 220px wide, so the box is that wide and the clear rest may overhang.
   function layoutColumn(s, W){
-    const H = slideH, padX = 16, padY = 12, gap = 12;
+    const H = slideH, padX = 16, padY = 12, gap = 12, topGap = 24;
     const UW = Math.max(160, W - padX - 56);
     const frames = s.members.map(m => {
       const it = m.item;
@@ -1332,12 +1290,23 @@ function canScroll(el, dir){
       const z = memberSize(m);
       return { w: z.w, h: z.h, box: z.w };
     });
-    const EH = s.info ? Math.round((H - padY * 2 - gap) * 0.5) : H - padY * 2;
+    const EH = s.info ? Math.round((H - topGap - padY - gap) * 0.5) : H - topGap - padY;
     const plan = bestRows(frames.map(f => ({ w: f.box, h: f.h })), UW, EH, COMPACT_GAP, Math.min(...s.members.map(memberMaxScale)));
-    const k = plan.k;
+    // never shrink below half size: use one row you can swipe sideways, and let the slide scroll
+    const floor = Math.min(0.5, UW / Math.max(...frames.map(f => f.box)));
+    const small = plan.k < floor;
+    const k = small ? floor : plan.k;
+    if (small) {
+      let x = 0;
+      plan.pos = frames.map(f => { const at = { x, y: 0 }; x += Math.round(f.box * k) + COMPACT_GAP; return at; });
+      plan.w = Math.min(UW, x - COMPACT_GAP);
+      plan.h = Math.max(...frames.map(f => Math.round(f.h * k)));
+    }
+    s.el.classList.toggle('roomy', small);
+    s.cluster.classList.toggle('swipe', small);
     Object.assign(s.cluster.style, {
       left: Math.round(padX + (UW - plan.w) / 2) + 'px',
-      top: Math.round(padY + (EH - plan.h) / 2) + 'px',
+      top: topGap + 'px',   // same gap under the header on every slide
       width: plan.w + 'px', height: plan.h + 'px'
     });
     s.members.forEach((m, i) => {
@@ -1349,8 +1318,8 @@ function canScroll(el, dir){
       if (m.scaler) Object.assign(m.scaler.style, { width: f.w + 'px', height: f.h + 'px', transform: `scale(${k})` });
     });
     if (s.info) {
-      const top = padY + EH + gap;
-      Object.assign(s.info.style, { display:'', left: padX + 'px', width: UW + 'px', top: top + 'px', bottom:'auto', maxHeight: Math.max(60, H - top - padY) + 'px' });
+      const top = topGap + (small ? plan.h : EH) + gap;
+      Object.assign(s.info.style, { display:'', left: padX + 'px', width: UW + 'px', top: top + 'px', bottom:'auto', maxHeight: small ? 'none' : Math.max(60, H - top - padY) + 'px' });
     }
   }
 
@@ -1395,6 +1364,7 @@ function canScroll(el, dir){
     let infoBox = null;
 
     s.el.classList.toggle('compact', compact);
+    if (!compact) { s.el.classList.remove('roomy'); s.cluster.classList.remove('swipe'); }
     if (compact) {
       layoutColumn(s, W);
       return;
@@ -1592,7 +1562,7 @@ function canScroll(el, dir){
   }
 
   document.addEventListener('pointerdown', e => {
-    if (e.target.closest('.member.awake, .cell.awake')) return;
+    if (e.target.closest('.member.awake')) return;
     clearAwake();
   });
 
@@ -1657,6 +1627,7 @@ function canScroll(el, dir){
       if (i === index) s.removeAttribute('inert'); else s.setAttribute('inert', '');
       s.setAttribute('aria-hidden', i === index ? 'false' : 'true');
     });
+    root.style.cursor = slides[index].dataset.go ? '' : 'default';
     prev.disabled = index === 0;
     next.disabled = index === last;
   }
@@ -1729,6 +1700,12 @@ function canScroll(el, dir){
         if (!wasOpen) el.classList.add('is-open');
       });
     });
+  });
+
+  // keyboard focus opens a hat, the same way hovering does
+  document.querySelectorAll('.strip, .hats-footer-strip').forEach(el => {
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) el.classList.add('is-open'); });
+    el.addEventListener('blur', () => el.classList.remove('is-open'));
   });
 
   /* ---------- ROUTER ---------- */
@@ -1816,7 +1793,8 @@ function canScroll(el, dir){
       setTimeout(typeStep, 70);
     }
   }
-  setTimeout(typeStep, 900);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) logoTextEl.textContent = fullName;
+  else setTimeout(typeStep, 900);
 
 </script>
 
