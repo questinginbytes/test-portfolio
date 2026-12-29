@@ -616,6 +616,7 @@
     margin:12px 0;
     border-radius:2px;
   }
+  .se .body video{ display:block; width:200px; max-width:100%; height:auto; margin:12px 0; border-radius:2px; }
   .se .body:empty{ display:none;
   }
   .se .body a{
@@ -725,6 +726,7 @@
   .se .slide.compact .info{ padding-right:12px; scrollbar-width:thin; scrollbar-color:#555 transparent; }
   .se .slide.compact .body{ font-size:0.88rem; line-height:1.5; }
   .se .slide.compact .body img{ width:90px; margin:8px 0; }
+  .se .slide.compact .body video{ width:150px; margin:8px 0; }
   @media (max-width:760px){
     .se .nav{ right:8px; gap:10px; }
     .se .nav button{ width:38px; height:38px; }
@@ -851,7 +853,7 @@
     <a class="contact-email" href="mailto:adkaur1605@gmail.com">adkaur1605@gmail.com</a>
     <div class="contact-links">
       <a href="https://www.linkedin.com/in/amandeep-kaur-64a937295/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://www.behance.net/amandeep-kaur" target="_blank" rel="noopener">Behance</a>
+      <a href="https://www.instagram.com/amndeep_k_/reposts/" target="_blank" rel="noopener">Instagram</a>
       <a href="portfolio-media/resume-portfolio/Amandeep Kaur — Resume.pdf" target="_blank" rel="noopener">Download Resume (PDF)</a>
     </div>
   </div>
@@ -929,15 +931,17 @@ function canScroll(el, dir){
   // embeds: one entry per creator, with all of that creator's embeds and one description text
   const EMBED_LINKS = [
     // Creator: Ruchit (@ideories, two posts)
-    { order: 1, urls: ["https://www.instagram.com/reel/DgSaci_Kic9/", "https://www.instagram.com/p/Dgh3oOroyxV/"], text: "Ruchit is a 3D artist, and I reached out thinking of a specific style of 3D I saw on his page.\n\nI had the coolest time directing the scenes of our reel and carousel, making the two posts a continuous story from day to night.\n\nIt was awesome working with him, and getting to see what goes on in Blender as he rigged the character, created assets for the scenes, and rendered these beautiful visuals." },
+    { order: 6, urls: ["https://www.instagram.com/reel/DgSaci_Kic9/", "https://www.instagram.com/p/Dgh3oOroyxV/"], text: "Ruchit is a 3D artist, and I reached out thinking of a specific style of 3D I saw on his page.\n\nI had the coolest time directing the scenes of our reel and carousel, making the two posts a continuous story from day to night.\n\nIt was awesome working with him, and getting to see what goes on in Blender as he rigged the character, created assets for the scenes, and rendered these beautiful visuals." },
     // Creator: Aadesh Ramraje (@curlydrawsss)
-    { order: 2, urls: ["https://www.instagram.com/p/DgCudiEFJWU/"], text: "My favorite part of this opportunity has been the chance to work with people in the artistic field who I had admired but get to talk to and see their process behind the scenes and brainstorm with them.\n\nThe collab with Aadesh was approached with the thought that SuperErgo's chair should be a part of it and the \"ergonomics\" category should be communicated visually through the characters' poses.\n\nThis collab was paced slowly and over the course of a month, Aadesh showed two concepts, we took half of each forward, changed the background, paid attention to the chair's anatomy, and this is the result.<img src='SuperErgo portfolio media/Aadesh/poses.jpg' alt='Poses'>" },
+    { order: 1, urls: ["https://www.instagram.com/p/DgCudiEFJWU/"], text: "My favorite part of this opportunity has been the chance to work with people in the artistic field who I had admired but get to talk to and see their process behind the scenes and brainstorm with them.\n\nThe collab with Aadesh was approached with the thought that SuperErgo's chair should be a part of it and the \"ergonomics\" category should be communicated visually through the characters' poses.\n\nThis collab was paced slowly and over the course of a month, Aadesh showed two concepts, we took half of each forward, changed the background, paid attention to the chair's anatomy, and this is the result.<img src='SuperErgo portfolio media/Aadesh/poses.jpg' alt='Poses'>" },
     // Creator: Atul Khola (X, LinkedIn and Instagram)
-    { order: 3, urls: ["https://x.com/pixelandpump/status/2130518912806846575", { url: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7536288105667051520?collapsed=1", h: 539 }, { url: "https://www.instagram.com/reel/DgtvoM1Bx5W/", captioned: true }], text: "Atul is a designer I've admired for long. I came across his work when I started following his former role at Zero.\n\nIt was a moment of excitement to find a brand fit across his socials and reach out with the prospect of cross-posting his review on The Director chair on LI, IG, and X.\n\nWe kept the format of his review open, and seeing this adorable video was such a pleasant surprise!" },
+    { order: 2, urls: ["https://x.com/pixelandpump/status/2130518912806846575", { url: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7536288105667051520?collapsed=1", h: 539 }, { url: "https://www.instagram.com/reel/DgtvoM1Bx5W/", captioned: true }], text: "Atul is a designer I've admired for long. I came across his work when I started following his former role at Zero.\n\nIt was a moment of excitement to find a brand fit across his socials and reach out with the prospect of cross-posting his review on The Director chair on LI, IG, and X.\n\nWe kept the format of his review open, and seeing this adorable video was such a pleasant surprise!" },
     // Creator: Shreya (YouTube, Slow Sanctuary)
-    { order: 4, urls: ["https://www.youtube.com/embed/qRGpc3gGVdE", "https://www.instagram.com/p/DhFwbnXJBi-/"], text: "Shreya runs Solitude and her YT channel, Slow Sanctuary, and her vlogs have a very calming, slow-living, patient feel to them.\n\nShe had been planning to upgrade her space to accommodate her stationery shop, Solitude. We collaborated on that integrated video, featuring The Director chair in the color she preferred.\n\nAfter writing a script and adding some annotations and notes, Shreya filmed and edited the vlog within a week, and we made it live that weekend.\n\nThe second part of our collab was a reel. We took a short break and set out to make the reel live within the next two weeks, this time aiming for a no-voiceover format with stitched B-rolls." },
+    { order: 3, urls: ["https://www.youtube.com/embed/qRGpc3gGVdE", "https://www.instagram.com/p/DhFwbnXJBi-/"], text: "Shreya runs Solitude and her YT channel, Slow Sanctuary, and her vlogs have a very calming, slow-living, patient feel to them.\n\nShe had been planning to upgrade her space to accommodate her stationery shop, Solitude. We collaborated on that integrated video, featuring The Director chair in the color she preferred.\n\nAfter writing a script and adding some annotations and notes, Shreya filmed and edited the vlog within a week, and we made it live that weekend.\n\nThe second part of our collab was a reel. We took a short break and set out to make the reel live within the next two weeks, this time aiming for a no-voiceover format with stitched B-rolls." },
     // Creator: Shreyas koli (@shreyk31 and YouTube Short)
-    { order: 5, urls: ["https://www.instagram.com/reel/DfJaOxOMTaU/", "https://www.youtube.com/shorts/Tqm8g6-0jH0"], text: "I came across Shreyas' page first through a 3D printing reel of creating the insane quantity of 150 fidget clickers.\n\nAsked him if he'd be interested in working with SuperErgo, and led the brief with these cute Smiski characters at work -<img src='SuperErgo portfolio media/Shreyas/img1.jpeg' alt='Smiski characters at work'>Shreyas worked on sketching a new character, and we moved on to deciding what kind of gestures/activity it should be doing.\n\nNear the end of the concept phase, Shreyas shared and I mixed and matched some of our ideas. The characters became his employees and he filmed some awesome BTS and pictures of the characters sitting on The Novice chair." },
+    { order: 4, urls: ["https://www.instagram.com/reel/DfJaOxOMTaU/", "https://www.youtube.com/shorts/Tqm8g6-0jH0"], text: "I came across Shreyas' page first through a 3D printing reel of creating the insane quantity of 150 fidget clickers.\n\nAsked him if he'd be interested in working with SuperErgo, and led the brief with these cute Smiski characters at work -<img src='SuperErgo portfolio media/Shreyas/img1.jpeg' alt='Smiski characters at work'>Shreyas worked on sketching a new character, and we moved on to deciding what kind of gestures/activity it should be doing.\n\nNear the end of the concept phase, Shreyas shared and I mixed and matched some of our ideas. The characters became his employees and he filmed some awesome BTS and pictures of the characters sitting on The Novice chair." },
+    // Creator: Pranay
+    { order: 5, urls: ["https://www.instagram.com/p/DhSjThemdJO/"], text: "I reached out to Pranay after I saw a carousel with his work setup and a balcony view. He had moved places since then, but we decided to stick with the original idea and recreate that carousel.\n\nPranay added text and design overlays to the slides, and this awesome loop.<video src='SuperErgo portfolio media/Pranay/Instagram post - 144.mp4' autoplay loop muted playsinline></video>" },
   ];
 
   // page elements
